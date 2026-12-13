@@ -328,6 +328,7 @@ function applyTheme(theme) {
 }
 applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 let themeTimer;
+let themeRun = 0; // counts clicks, so an older animation never clears a newer one's state
 themeBtn.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   // Fade the colors for a moment (see .theme-fade in styles.css), then go back to normal.
@@ -336,36 +337,51 @@ themeBtn.addEventListener('click', () => {
   themeTimer = setTimeout(() => document.documentElement.classList.remove('theme-fade'), 600);
   const from = next === 'dark' ? sunIcon : moonIcon; // the one that sets
   const to = next === 'dark' ? moonIcon : sunIcon; // the one that rises
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A click always switches right away. If the last switch is still playing, remember where each
+  // icon is, stop the old animations (burst, stars), and swing on from those spots, so nothing jumps.
+  const busy = themeBtn.classList.contains('is-switching');
+  const pose = (el) => { const cs = getComputedStyle(el); return { transform: cs.transform, opacity: cs.opacity }; };
+  const fromStart = busy ? pose(from) : { transform: 'rotate(0deg)', opacity: 1 };
+  const toStart = busy ? pose(to) : { transform: 'rotate(-85deg)', opacity: 0 };
+  themeBtn.getAnimations({ subtree: true }).filter((a) => !('transitionProperty' in a)).forEach((a) => a.cancel());
+  const run = ++themeRun;
   applyTheme(next);
   try { localStorage.setItem('theme', next); } catch (e) {}
+  if (reduce) { themeBtn.classList.remove('is-switching'); return; }
+  // While anything is playing, hover sways are held back (see .is-switching in styles.css).
+  themeBtn.classList.add('is-switching');
+  const anims = [];
   // The icons ride a wheel: one swings off to the right while the other swings in from the left.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const opts = { duration: 650, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
-    from.animate([{ transform: 'rotate(0deg)', opacity: 1 }, { transform: 'rotate(85deg)', opacity: 0 }], opts);
-    to.animate([{ transform: 'rotate(-85deg)', opacity: 0 }, { transform: 'rotate(0deg)', opacity: 1 }], opts);
-    // Day: once the sun is in the middle, its rays stretch long, turn a little, and settle back.
-    if (next === 'light') {
-      // The rays stretch long (straight ones longest) while the whole burst turns an eighth of a
-      // turn, then everything eases back. Eight rays look the same every 45deg, so it ends seamlessly.
-      const burst = { duration: 1100, delay: 450, easing: 'linear' };
-      sunIcon.querySelector('.sun-rays').animate(
-        [{ transform: 'rotate(0deg)', easing: 'ease-in-out' }, { transform: 'rotate(45deg)' }], burst);
-      sunIcon.querySelectorAll('.sun-rays path').forEach((ray, i) => ray.animate(
-        [{ transform: 'scaleY(1)', easing: 'ease-in-out' }, { transform: `scaleY(${i % 2 ? 2.2 : 3.2})`, easing: 'ease-in-out' }, { transform: 'scaleY(1)' }], burst));
-    }
-    // Night: a few stars twinkle in the button as the moon rises.
-    if (next === 'dark') {
-      [[24, 26], [72, 20], [80, 66], [28, 76]].forEach(([x, y], i) => {
-        const star = document.createElement('span');
-        star.className = 'theme-star';
-        star.style.left = x + '%';
-        star.style.top = y + '%';
-        themeBtn.appendChild(star);
-        star.animate(
-          [{ opacity: 0, transform: 'scale(0.4)' }, { opacity: 1, transform: 'scale(1)', offset: 0.4 }, { opacity: 0, transform: 'scale(0.6)' }],
-          { duration: 900, delay: 250 + i * 110, easing: 'ease-in-out', fill: 'backwards' }
-        ).finished.then(() => star.remove(), () => star.remove());
-      });
-    }
+  const opts = { duration: 650, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
+  anims.push(from.animate([fromStart, { transform: 'rotate(85deg)', opacity: 0 }], opts));
+  anims.push(to.animate([toStart, { transform: 'rotate(0deg)', opacity: 1 }], opts));
+  // Day: once the sun is in the middle, its rays stretch long, turn a little, and settle back.
+  if (next === 'light') {
+    // The rays stretch long (straight ones longest) while the whole burst turns an eighth of a
+    // turn, then everything eases back. Eight rays look the same every 45deg, so it ends seamlessly.
+    const burst = { duration: 1100, delay: 450, easing: 'linear' };
+    anims.push(sunIcon.querySelector('.sun-rays').animate(
+      [{ transform: 'rotate(0deg)', easing: 'ease-in-out' }, { transform: 'rotate(45deg)' }], burst));
+    sunIcon.querySelectorAll('.sun-rays path').forEach((ray, n) => anims.push(ray.animate(
+      [{ transform: 'scaleY(1)', easing: 'ease-in-out' }, { transform: `scaleY(${n % 2 ? 2.2 : 3.2})`, easing: 'ease-in-out' }, { transform: 'scaleY(1)' }], burst)));
   }
+  // Night: a few stars twinkle in the button as the moon rises.
+  if (next === 'dark') {
+    [[24, 26], [72, 20], [80, 66], [28, 76]].forEach(([x, y], n) => {
+      const star = document.createElement('span');
+      star.className = 'theme-star';
+      star.style.left = x + '%';
+      star.style.top = y + '%';
+      themeBtn.appendChild(star);
+      const a = star.animate(
+        [{ opacity: 0, transform: 'scale(0.4)' }, { opacity: 1, transform: 'scale(1)', offset: 0.4 }, { opacity: 0, transform: 'scale(0.6)' }],
+        { duration: 900, delay: 250 + n * 110, easing: 'ease-in-out', fill: 'backwards' }
+      );
+      a.finished.then(() => star.remove(), () => star.remove());
+      anims.push(a);
+    });
+  }
+  // Once everything has finished (and no newer click took over), hover sways are allowed again.
+  Promise.allSettled(anims.map((a) => a.finished)).then(() => { if (run === themeRun) themeBtn.classList.remove('is-switching'); });
 });
