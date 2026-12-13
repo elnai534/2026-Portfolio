@@ -103,7 +103,13 @@ function openCase(card) {
   // Measure the text block at full width first, then fit the panel around the asset.
   Object.assign(panel.style, frame({ top: 0, left: 0, width: Math.min(1100, innerWidth - 32), height: innerHeight - 48 }));
   const from = cr;
-  const to = targetRect();
+  let to = targetRect();
+  // The text wraps differently at the final width, so measure again until the media area
+  // matches the asset's shape exactly (otherwise thin bars show around it).
+  for (let i = 0; i < 2; i++) {
+    Object.assign(panel.style, frame(to));
+    to = targetRect();
+  }
   Object.assign(panel.style, frame(to));
   const ms = reduceMotion.matches ? 0 : 550;
   panel.animate([morph(from, to, 32), FULL], { duration: ms, easing: EASE });
