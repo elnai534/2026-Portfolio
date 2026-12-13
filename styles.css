@@ -151,6 +151,39 @@ a.card:focus-visible .badge { opacity: 1; }
 /* Icon cards */
 .card--icon { display: grid; place-items: center; }
 
+/* Gmail hover: envelope pops and wiggles, blurb slides up */
+.card--gmail .icon { transform-origin: 50% 80%; }
+.card--gmail:hover .icon,
+.card--gmail:focus-visible .icon { animation: mail-pop 0.7s ease both; }
+@keyframes mail-pop {
+  0%   { transform: scale(1) rotate(0); }
+  25%  { transform: scale(1.18) rotate(-8deg) translateY(-6px); }
+  50%  { transform: scale(1.18) rotate(7deg) translateY(-6px); }
+  75%  { transform: scale(1.12) rotate(-3deg) translateY(-3px); }
+  100% { transform: scale(1.1) rotate(0) translateY(-2px); }
+}
+.card--gmail::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(38, 30, 20, 0.12);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.card--gmail:hover::after,
+.card--gmail:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+
 /* Project cards */
 .card--project { background: var(--card); }
 .project__shot {
