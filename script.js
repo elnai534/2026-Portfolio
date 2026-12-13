@@ -70,8 +70,20 @@ function openCase(card) {
   tip.classList.remove('is-visible');
   void tip.offsetWidth;
   tip.style.transition = '';
-  const media = card.querySelector('video, img').cloneNode(true);
-  const startAt = card.querySelector('video') ? card.querySelector('video').currentTime : 0;
+  // Most boxes open the same picture they show. A box with data-expand-video opens a different
+  // video instead (CoCo: the box plays the website, the opened page shows the design system).
+  const swap = card.dataset.expandVideo;
+  let media;
+  if (swap) {
+    media = document.createElement('video');
+    media.src = swap;
+    media.poster = card.dataset.expandPoster || '';
+    media.preload = 'auto';
+    media.setAttribute('aria-label', card.getAttribute('aria-label') + ' design system');
+  } else {
+    media = card.querySelector('video, img').cloneNode(true);
+  }
+  const startAt = !swap && card.querySelector('video') ? card.querySelector('video').currentTime : 0;
   if (media.tagName === 'VIDEO') {
     // Carry on from the moment the card's video was at, instead of starting over.
     const openedAt = performance.now();
@@ -101,8 +113,8 @@ function openCase(card) {
   if (media.tagName === 'VIDEO') { const p = media.play(); if (p) p.catch(() => {}); }
 
   const src = card.querySelector('video, img');
-  const nw = src.videoWidth || src.naturalWidth;
-  const nh = src.videoHeight || src.naturalHeight;
+  const nw = swap ? +card.dataset.expandRatio || 1 : src.videoWidth || src.naturalWidth;
+  const nh = swap ? 1 : src.videoHeight || src.naturalHeight;
   const cr = card.getBoundingClientRect();
   // The picture is a box of its own, as wide as the screen allows (even margins all round) and as
   // tall as the asset's own shape needs, so nothing is cropped. Picture and text scroll together.
@@ -116,7 +128,13 @@ function openCase(card) {
   const late = { duration: ms * 0.6, delay: ms * 0.4, easing: 'ease-out', fill: 'backwards' };
   caseEl.querySelector('.case__body').animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], late);
   caseEl.querySelector('.case__close').animate([{ opacity: 0 }, { opacity: 1 }], late);
-  card.style.visibility = 'hidden';
+  if (swap && ms) {
+    // Different picture from the box: cross-fade into it, keeping the box visible underneath for a moment.
+    mediaBox.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms * 0.4, easing: 'ease-out', fill: 'backwards' });
+    setTimeout(() => { if (openCard === card && !closing) card.style.visibility = 'hidden'; }, ms * 0.4);
+  } else {
+    card.style.visibility = 'hidden';
+  }
   caseEl.querySelector('.case__close').focus({ preventScroll: true });
 }
 
@@ -134,7 +152,7 @@ function closeCase() {
   // panel's will be when the animation ends. Then the card carries on without a rewind.
   const panelVideo = caseEl.querySelector('.case__media video');
   const cardVideo = card.querySelector('video');
-  if (panelVideo && cardVideo) {
+  if (panelVideo && cardVideo && !card.dataset.expandVideo) {
     try {
       let t = panelVideo.currentTime + ms / 1000;
       if (cardVideo.duration) t %= cardVideo.duration;
@@ -162,6 +180,11 @@ function closeCase() {
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
   [caseEl.querySelector('.case__body'), caseEl.querySelector('.case__close')].forEach((el) =>
     el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: 'forwards' }));
+  if (card.dataset.expandVideo && !scrolled && ms) {
+    // Cross-fade back to the website video in the box as the picture settles into it.
+    mediaBox.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, delay: ms * 0.6, fill: 'forwards' });
+    setTimeout(() => { if (!finished) card.style.visibility = ''; }, ms * 0.6);
+  }
   const shrink = scrolled
     ? panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' })
     : mediaBox.animate([FULL, morph(to, from, 32, from.height)], { duration: ms, easing: EASE, fill: 'forwards' });
