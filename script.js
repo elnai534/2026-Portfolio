@@ -15,14 +15,33 @@ document.querySelectorAll('[data-follow]').forEach((el) => {
 });
 
 // Play brand videos only while visible; pause them off-screen.
+// Some browsers (iOS/Safari, low-power or data-saver modes) refuse autoplay. When that
+// happens the poster stays up, so retry the visible videos on the first click, tap or key.
 const videos = document.querySelectorAll('.card__video');
+const visible = new Set();
+let autoplayBlocked = false;
+
+function tryPlay(v) {
+  v.muted = true; // required for autoplay
+  const p = v.play();
+  if (p) p.catch(() => { autoplayBlocked = true; });
+}
+
 const io = new IntersectionObserver((entries) => {
   entries.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting) target.play().catch(() => {});
-    else target.pause();
+    if (isIntersecting) { visible.add(target); tryPlay(target); }
+    else { visible.delete(target); target.pause(); }
   });
 }, { rootMargin: '300px 0px', threshold: 0 }); // start a little before the card scrolls into view
 videos.forEach((v) => io.observe(v));
+
+['pointerdown', 'touchstart', 'keydown'].forEach((evt) =>
+  addEventListener(evt, () => {
+    if (!autoplayBlocked) return;
+    autoplayBlocked = false;
+    visible.forEach(tryPlay);
+  }, { passive: true })
+);
 
 // Back to top.
 document.querySelector('.to-top').addEventListener('click', () => {
