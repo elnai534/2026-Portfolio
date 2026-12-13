@@ -634,7 +634,7 @@ a.card { display: block; }
   .grid { grid-auto-rows: auto; }
   .card { grid-row: auto; }
   .card--project, .card--illustration { aspect-ratio: 1 / 1; }
-  .card--tall { aspect-ratio: 720 / 1498; } /* the Dribbble phone video's own shape, so all of it shows */
+  .card--tall, .card--project.card--tall[data-tags] { aspect-ratio: 720 / 1498; } /* the Dribbble phone video's own shape, so all of it shows */
   .card--project[data-tags="side-quests"] { aspect-ratio: 4 / 3; }
   .card--icon { aspect-ratio: 2 / 1; }
   .card--icon.card--pair { aspect-ratio: 1 / 1; }
