@@ -419,3 +419,4 @@ a.card:focus-visible .badge { opacity: 1; }
   --icon-filter: invert(1);
 }
 :root[data-theme="dark"] .header__button img { filter: var(--icon-filter); }
+:root[data-theme="dark"] .tools img[src*="nextjs"] { filter: invert(1); } /* black logo on a dark card */
