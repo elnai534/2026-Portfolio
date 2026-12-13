@@ -162,9 +162,7 @@ a.card { display: block; }
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  background: rgba(250, 249, 247, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(250, 249, 247, 0.92);
 }
 .badge--expand svg { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .card:hover .badge--expand svg { transform: scale(1.18); }
@@ -344,7 +342,7 @@ a.card { display: block; }
 /* Case study panel */
 .case { position: fixed; inset: 0; z-index: 30; }
 .case[hidden] { display: none; }
-.case__backdrop { position: absolute; inset: 0; background: rgba(20, 18, 15, 0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.case__backdrop { position: absolute; inset: 0; background: rgba(20, 18, 15, 0.55); }
 .case__panel {
   position: fixed;
   display: flex;
@@ -437,5 +435,5 @@ a.card { display: block; }
   --icon-filter: invert(1);
 }
 :root[data-theme="dark"] .header__button img { filter: var(--icon-filter); }
-:root[data-theme="dark"] .badge--expand { background: rgba(31, 30, 28, 0.85); color: #f2efe9; }
+:root[data-theme="dark"] .badge--expand { background: rgba(31, 30, 28, 0.92); color: #f2efe9; }
 :root[data-theme="dark"] .tools img[src*="nextjs"] { filter: invert(1); } /* black logo on a dark card */
