@@ -446,8 +446,9 @@ a.card { display: block; }
   }
 }
 @media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; }
-  .card { grid-column: auto; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { grid-column: 1 / -1; }
+  .card--pair { grid-column: auto; } /* the small boxes (email + LinkedIn, egg + toggle) sit two to a row */
   .card--profile { grid-template-columns: 1fr; padding: 16px; }
   /* Size each box to its asset instead of to fixed rows, so nothing is cropped or off-centre */
   .grid { grid-auto-rows: auto; }
@@ -456,6 +457,7 @@ a.card { display: block; }
   .card--tall { aspect-ratio: 3 / 4; }
   .card--project[data-tags="side-quests"] { aspect-ratio: 4 / 3; }
   .card--icon { aspect-ratio: 2 / 1; }
+  .card--icon.card--pair { aspect-ratio: 1 / 1; }
 }
 
 /* Light/dark switch: colors fade only while the toggle is animating */
