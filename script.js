@@ -5,6 +5,7 @@ document.body.appendChild(tip);
 
 document.querySelectorAll('[data-follow]').forEach((el) => {
   el.addEventListener('mouseenter', () => {
+    if (openCard) return; // no blurb while a case study is open
     tip.textContent = el.dataset.follow;
     tip.classList.add('is-visible');
   });
@@ -67,7 +68,10 @@ function openCase(card) {
   if (finishClose) finishClose(); // clicking another box mid-close: wrap that close up first
   if (openCard) return;
   openCard = card;
+  tip.style.transition = 'none'; // hide the blurb at once instead of fading it over the opening panel
   tip.classList.remove('is-visible');
+  void tip.offsetWidth;
+  tip.style.transition = '';
   const media = card.querySelector('video, img').cloneNode(true);
   if (media.tagName === 'VIDEO') {
     media.removeAttribute('preload');
