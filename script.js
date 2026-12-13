@@ -211,8 +211,13 @@ function applyTheme(theme) {
   themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
 }
 applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+let themeTimer;
 themeBtn.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  // Fade the colors for a moment (see .theme-fade in styles.css), then go back to normal.
+  document.documentElement.classList.add('theme-fade');
+  clearTimeout(themeTimer);
+  themeTimer = setTimeout(() => document.documentElement.classList.remove('theme-fade'), 600);
   applyTheme(next);
   try { localStorage.setItem('theme', next); } catch (e) {}
 });
