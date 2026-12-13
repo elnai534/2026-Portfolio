@@ -173,7 +173,7 @@ a.card:focus-visible .badge { opacity: 1; }
 /* Icon cards */
 .card.card--icon { display: grid; place-items: center; place-content: center; } /* .card.card--icon outranks a.card { display: block } */
 
-/* Gmail hover: envelope pops and wiggles, blurb slides up */
+/* Gmail hover: envelope pops and wiggles */
 .card--gmail .icon { transform-origin: 50% 80%; }
 .card--gmail:hover .icon,
 .card--gmail:focus-visible .icon { animation: mail-pop 0.7s ease both; }
@@ -184,28 +184,6 @@ a.card:focus-visible .badge { opacity: 1; }
   75%  { transform: scale(1.12) rotate(-3deg) translateY(-3px); }
   100% { transform: scale(1.1) rotate(0) translateY(-2px); }
 }
-.card--gmail::after {
-  color: #262626;
-  content: attr(data-tip);
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 4px 12px rgba(38, 30, 20, 0.12);
-  max-width: 260px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  opacity: 0;
-  transform: translate(-50%, 8px);
-  transition: opacity 0.2s, transform 0.2s;
-  pointer-events: none;
-}
-.card--gmail:hover::after,
-.card--gmail:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 
 /* LinkedIn hover: notification badge pops in, icon nudges */
 .icon-wrap { position: relative; display: block; width: 64px; height: 64px; }
