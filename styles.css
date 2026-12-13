@@ -94,6 +94,17 @@ a { color: inherit; text-decoration: none; }
 .header__button .theme-icon { grid-area: 1 / 1; }
 .header__button .theme-icon { transform-origin: 50% 195%; } /* pivot below the button, so each icon swings on a wheel */
 .theme-icon.is-hidden { transform: rotate(-85deg); opacity: 0; }
+.header__button .theme-icon { will-change: transform, opacity; }
+
+/* Hover: the button lifts a little and the visible icon sways on its wheel, hinting at the swing */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .header__button { transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease; }
+  .header__button:hover { scale: 1.08; box-shadow: 0 12px 18px rgba(38, 30, 20, 0.16), 0 1px 1px rgba(38, 30, 20, 0.04); }
+  .header__button .theme-icon { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease; }
+  .header__button:hover .theme-icon:not(.is-hidden) { transform: rotate(14deg); }
+  .header__button:hover .theme-icon--sun { filter: drop-shadow(0 0 4px rgba(255, 170, 40, 0.65)); }
+  :root[data-theme="dark"] .header__button:hover .theme-icon--moon { filter: var(--icon-filter) drop-shadow(0 0 4px rgba(255, 255, 255, 0.5)); }
+}
 
 /* Grid */
 .grid {
