@@ -185,22 +185,44 @@ document.querySelector('.to-top').addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// Nav: highlight the section in view.
+// Nav: filter the boxes by tag (each box lists its tags in data-tags).
 const links = [...document.querySelectorAll('.nav__link')];
-const sections = ['about', 'work', 'side-quests'].map((id) => document.getElementById(id));
-function setActive(link) {
-  links.forEach((l) => l.classList.toggle('is-active', l === link));
-}
-function updateNav() {
-  if (window.scrollY < 80) return setActive(links[0]);
-  let current = links[1];
-  sections.forEach((sec, i) => {
-    if (sec.getBoundingClientRect().top <= 140) current = links[i + 1];
+const grid = document.querySelector('.grid');
+const boxes = [...grid.querySelectorAll('.card')];
+let filterTimer;
+function applyFilter(name) {
+  const all = name === 'all';
+  boxes.forEach((box) => {
+    const tags = (box.dataset.tags || '').split(' ');
+    box.hidden = !all && !tags.includes(name);
   });
-  setActive(current);
+  grid.classList.toggle('is-filtered', !all);
+  links.forEach((l) => {
+    const on = l.dataset.filter === name;
+    l.classList.toggle('is-active', on);
+    if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+  });
 }
-window.addEventListener('scroll', updateNav, { passive: true });
-updateNav();
+function setFilter(name, push = true) {
+  if (push) history.replaceState(null, '', name === 'all' ? location.pathname : '#' + name);
+  if (reduceMotion.matches) { applyFilter(name); window.scrollTo(0, 0); return; }
+  grid.classList.add('is-switching'); // quick fade out, swap, fade in
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(() => {
+    applyFilter(name);
+    window.scrollTo(0, 0);
+    grid.classList.remove('is-switching');
+  }, 140);
+}
+links.forEach((l) => l.addEventListener('click', (e) => {
+  e.preventDefault();
+  setFilter(l.dataset.filter);
+}));
+const fromHash = location.hash.slice(1);
+if (links.some((l) => l.dataset.filter === fromHash && fromHash !== 'all')) {
+  applyFilter(fromHash);
+  window.scrollTo(0, 0);
+}
 
 // Light / dark toggle (header button). Light is the default.
 const themeBtn = document.querySelector('.header__button');

@@ -103,6 +103,7 @@ a { color: inherit; text-decoration: none; }
   padding: calc(88.5px + 8px) 20px 0;
 }
 
+.card[hidden] { display: none !important; }
 .card {
   position: relative;
   grid-column: var(--cs) / span var(--c);
@@ -131,6 +132,14 @@ a.card { display: block; }
   .card--illustration:hover img { transform: scale(1.045); }
 }
 .card[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Filtered view: boxes repack into the grid instead of keeping their spots */
+.grid { transition: opacity 0.14s ease; }
+.grid.is-switching { opacity: 0; }
+.grid.is-filtered .card {
+  grid-column: auto / span var(--c);
+  grid-row: auto / span var(--r);
+}
 
 /* Hover badge: pops in at the corner on hover only */
 .badge {
