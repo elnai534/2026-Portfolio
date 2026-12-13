@@ -258,9 +258,9 @@ a.card:focus-visible .badge { opacity: 1; }
 .roles li:first-child { border-top: 0; }
 .roles--edu li { align-items: flex-start; padding: 9px 0; }
 .roles__logo { flex: none; width: 36px; height: 36px; border-radius: 9px; }
-.roles h3 { font-size: 13.5px; font-weight: 600; line-height: 16px; }
+.roles h3 { font-size: 13px; font-weight: 600; line-height: 16px; }
 .roles p { margin-top: 1px; font-size: 12px; line-height: 15px; color: var(--ink-strong); }
-.roles .roles__date { color: var(--muted); font-size: 11.5px; }
+.roles .roles__date { color: var(--muted); }
 .roles__date.is-current::before {
   content: "";
   display: inline-block;
