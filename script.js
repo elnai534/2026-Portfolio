@@ -38,6 +38,7 @@ const panel = caseEl.querySelector('.case__panel');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let openCard = null;
 let closing = false;
+let finishClose = null; // finishes an in-progress close right away
 
 function frame(r) {
   return { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' };
@@ -50,6 +51,7 @@ function targetRect() {
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 function openCase(card) {
+  if (finishClose) finishClose(); // clicking another box mid-close: wrap that close up first
   if (openCard) return;
   openCard = card;
   tip.classList.remove('is-visible');
@@ -87,7 +89,11 @@ function closeCase() {
   const from = panel.getBoundingClientRect();
   const to = card.getBoundingClientRect();
   const ms = reduceMotion.matches ? 0 : 450;
+  let finished = false;
   const done = () => {
+    if (finished) return;
+    finished = true;
+    finishClose = null;
     // Drop the close animations (fill: forwards) so they can't override the next open.
     caseEl.getAnimations({ subtree: true }).forEach((a) => a.cancel());
     caseEl.hidden = true;
@@ -98,6 +104,8 @@ function closeCase() {
     closing = false;
     card.focus({ preventScroll: true });
   };
+  finishClose = done;
+  setTimeout(done, ms + 150); // animations pause in hidden tabs, so don't rely on them to finish
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
   panel.querySelectorAll('.case__media, .case__body, .case__close').forEach((el) =>
     el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: 'forwards' }));
