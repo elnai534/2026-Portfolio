@@ -268,7 +268,7 @@ function tryPlay(v) {
   v.defaultMuted = true; // Safari checks the muted attribute/default, not just the property
   v.muted = true;
   const p = v.play();
-  if (p) p.catch(() => {});
+  if (p) p.then(() => { v.dataset.err = ''; }).catch((e) => { v.dataset.err = e.name; });
 }
 const retryVisible = () => visible.forEach(tryPlay);
 
@@ -461,3 +461,21 @@ themeBtn.addEventListener('click', () => {
   // Once everything has finished (and no newer click took over), hover sways are allowed again.
   Promise.allSettled(anims.map((a) => a.finished)).then(() => { if (run === themeRun) themeBtn.classList.remove('is-switching'); });
 });
+
+// ?debug=1 shows a small panel with each video's playback state (for tracking down a browser that won't autoplay).
+if (new URLSearchParams(location.search).has('debug')) {
+  const box = document.createElement('pre');
+  box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;margin:0;max-width:92vw;max-height:45vh;overflow:auto;padding:10px 12px;border-radius:12px;background:rgba(20,22,58,.92);color:#fff;font:11px/1.4 ui-monospace,monospace;white-space:pre-wrap';
+  document.body.appendChild(box);
+  const log = [];
+  window.addEventListener('error', (e) => log.push('ERROR ' + e.message));
+  ['pointerdown', 'click', 'keydown', 'touchend'].forEach((evt) =>
+    addEventListener(evt, () => log.push(evt + ' -> retrying ' + visible.size + ' visible video(s)'), { passive: true }));
+  setInterval(() => {
+    const rows = [...videos].map((v) => {
+      const name = (v.dataset.src || v.getAttribute('src') || '?').split('/').pop().replace('.mp4', '');
+      return name.padEnd(20) + (v.getAttribute('src') ? 'src ' : 'NOSRC ') + (v.paused ? 'PAUSED ' : 'PLAYING ') + 'ready=' + v.readyState + ' t=' + v.currentTime.toFixed(1) + (visible.has(v) ? ' visible' : '') + (v.dataset.err ? ' err=' + v.dataset.err : '');
+    });
+    box.textContent = 'UA ' + navigator.userAgent.slice(-40) + '\nvisible=' + visible.size + ' openCard=' + !!openCard + '\n' + rows.join('\n') + '\n' + log.slice(-6).join('\n');
+  }, 500);
+}
