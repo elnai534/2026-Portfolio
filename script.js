@@ -50,6 +50,19 @@ function targetRect() {
 }
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
+// The panel is always laid out at its final size. To make it look like box `r`, scale it
+// uniformly and crop it with clip-path, so animating costs a transform, not a re-layout.
+function morph(r, to, radius) {
+  const s = Math.max(r.width / to.width, r.height / to.height);
+  const wx = (to.width - r.width / s) / 2;
+  const wy = (to.height - r.height / s) / 2;
+  return {
+    transform: `translate(${r.left - to.left - wx * s}px, ${r.top - to.top - wy * s}px) scale(${s})`,
+    clipPath: `inset(${wy}px ${wx}px ${wy}px ${wx}px round ${radius / s}px)`,
+  };
+}
+const FULL = { transform: 'none', clipPath: 'inset(0px round 28px)' };
+
 function openCase(card) {
   if (finishClose) finishClose(); // clicking another box mid-close: wrap that close up first
   if (openCard) return;
@@ -75,7 +88,7 @@ function openCase(card) {
   const to = targetRect();
   Object.assign(panel.style, frame(to));
   const ms = reduceMotion.matches ? 0 : 550;
-  panel.animate([{ ...frame(from), borderRadius: '32px' }, { ...frame(to), borderRadius: '28px' }], { duration: ms, easing: EASE });
+  panel.animate([morph(from, to, 32), FULL], { duration: ms, easing: EASE });
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' });
   panel.querySelectorAll('.case__media, .case__body, .case__close').forEach((el) =>
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms * 0.6, delay: ms * 0.4, easing: 'ease-out', fill: 'backwards' }));
@@ -87,8 +100,9 @@ function closeCase() {
   if (!openCard || closing) return;
   closing = true;
   const card = openCard;
-  const from = panel.getBoundingClientRect();
+  const from = targetRect();
   const to = card.getBoundingClientRect();
+  Object.assign(panel.style, frame(from));
   const ms = reduceMotion.matches ? 0 : 450;
   let finished = false;
   const done = () => {
@@ -111,7 +125,7 @@ function closeCase() {
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
   panel.querySelectorAll('.case__body, .case__close').forEach((el) =>
     el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: 'forwards' }));
-  panel.animate([{ ...frame(from), borderRadius: '28px' }, { ...frame(to), borderRadius: '32px' }], { duration: ms, easing: EASE, fill: 'forwards' })
+  panel.animate([FULL, morph(to, from, 32)], { duration: ms, easing: EASE, fill: 'forwards' })
     .finished.then(done, done);
 }
 
