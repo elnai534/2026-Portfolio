@@ -123,7 +123,8 @@ const visible = new Set();
 
 function tryPlay(v) {
   if (!v.paused) return;
-  v.muted = true; // required for autoplay
+  v.defaultMuted = true; // Safari checks the muted attribute/default, not just the property
+  v.muted = true;
   const p = v.play();
   if (p) p.catch(() => {});
 }
@@ -136,9 +137,16 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '300px 0px', threshold: 0 }); // start a little before the card scrolls into view
 videos.forEach((v) => {
+  v.defaultMuted = true;
+  v.muted = true;
   io.observe(v);
-  v.addEventListener('loadeddata', () => { if (visible.has(v)) tryPlay(v); });
+  ['loadeddata', 'canplay'].forEach((evt) =>
+    v.addEventListener(evt, () => { if (visible.has(v)) tryPlay(v); })
+  );
 });
+
+// Last resort: keep nudging visible videos that Safari still holds paused.
+setInterval(retryVisible, 1500);
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) retryVisible(); });
 addEventListener('pageshow', retryVisible);
