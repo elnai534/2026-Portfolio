@@ -467,6 +467,11 @@ a.card { display: block; }
     grid-row: auto / span var(--r);
   }
 }
+/* Tablet: the toolkit stretches across the whole row, its tools in two rows of eight */
+@media (min-width: 561px) and (max-width: 900px) {
+  .card--toolkit { grid-column: 1 / -1; grid-row: auto / span 1; }
+  .tools { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
 @media (max-width: 560px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card { grid-column: 1 / -1; }
