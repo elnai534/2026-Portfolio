@@ -341,9 +341,16 @@ themeBtn.addEventListener('click', () => {
   // A click always switches right away. If the last switch is still playing, remember where each
   // icon is, stop the old animations (burst, stars), and swing on from those spots, so nothing jumps.
   const busy = themeBtn.classList.contains('is-switching');
-  const pose = (el) => { const cs = getComputedStyle(el); return { transform: cs.transform, opacity: cs.opacity }; };
-  const fromStart = busy ? pose(from) : { transform: 'rotate(0deg)', opacity: 1 };
-  const toStart = busy ? pose(to) : { transform: 'rotate(-85deg)', opacity: 0 };
+  const pose = (el) => {
+    const cs = getComputedStyle(el), m = new DOMMatrix(cs.transform);
+    return { transform: cs.transform, opacity: cs.opacity, angle: Math.atan2(m.b, m.a) * 180 / Math.PI };
+  };
+  const fromStart = busy ? pose(from) : { transform: 'rotate(0deg)', opacity: 1, angle: 0 };
+  const toStart = busy ? pose(to) : { transform: 'rotate(-85deg)', opacity: 0, angle: -85 };
+  // Caught mid-swing, the wheel turns back the way it came, so both icons keep turning the same way:
+  // an icon that was swinging in (left side) goes back out to the left, one swinging out comes back.
+  const fromBack = fromStart.angle < -0.5;
+  const fromEnd = { transform: fromBack ? 'rotate(-85deg)' : 'rotate(85deg)', opacity: 0 };
   themeBtn.getAnimations({ subtree: true }).filter((a) => !('transitionProperty' in a)).forEach((a) => a.cancel());
   const run = ++themeRun;
   applyTheme(next);
@@ -354,7 +361,7 @@ themeBtn.addEventListener('click', () => {
   const anims = [];
   // The icons ride a wheel: one swings off to the right while the other swings in from the left.
   const opts = { duration: 650, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
-  anims.push(from.animate([fromStart, { transform: 'rotate(85deg)', opacity: 0 }], opts));
+  anims.push(from.animate([fromStart, fromEnd], opts));
   anims.push(to.animate([toStart, { transform: 'rotate(0deg)', opacity: 1 }], opts));
   // Day: once the sun is in the middle, its rays stretch long, turn a little, and settle back.
   if (next === 'light') {
