@@ -343,12 +343,15 @@ themeBtn.addEventListener('click', () => {
     const opts = { duration: 650, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
     from.animate([{ transform: 'rotate(0deg)', opacity: 1 }, { transform: 'rotate(85deg)', opacity: 0 }], opts);
     to.animate([{ transform: 'rotate(-85deg)', opacity: 0 }, { transform: 'rotate(0deg)', opacity: 1 }], opts);
-    // Day: once the sun is in the middle, its rays stretch longer and settle back.
+    // Day: once the sun is in the middle, its rays stretch long, turn a little, and settle back.
     if (next === 'light') {
-      sunIcon.querySelectorAll('.sun-rays path').forEach((ray) => ray.animate(
-        [{ transform: 'scaleY(1)', easing: 'ease-in-out' }, { transform: 'scaleY(1.9)', easing: 'ease-in-out' }, { transform: 'scaleY(1)' }],
-        { duration: 1000, delay: 480, easing: 'linear' } // slow stretch out, slow return: no pop
-      ));
+      // The rays stretch long (straight ones longest) while the whole burst turns an eighth of a
+      // turn, then everything eases back. Eight rays look the same every 45deg, so it ends seamlessly.
+      const burst = { duration: 1100, delay: 450, easing: 'linear' };
+      sunIcon.querySelector('.sun-rays').animate(
+        [{ transform: 'rotate(0deg)', easing: 'ease-in-out' }, { transform: 'rotate(45deg)' }], burst);
+      sunIcon.querySelectorAll('.sun-rays path').forEach((ray, i) => ray.animate(
+        [{ transform: 'scaleY(1)', easing: 'ease-in-out' }, { transform: `scaleY(${i % 2 ? 2.2 : 3.2})`, easing: 'ease-in-out' }, { transform: 'scaleY(1)' }], burst));
     }
     // Night: a few stars twinkle in the button as the moon rises.
     if (next === 'dark') {
