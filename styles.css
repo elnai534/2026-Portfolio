@@ -366,6 +366,20 @@ a.card:focus-visible .badge { opacity: 1; }
   border: 0;
   background: none;
   cursor: pointer;
+  border-radius: 50%;
+  transition: filter 0.2s, transform 0.2s;
+}
+.to-top:hover,
+.to-top:focus-visible {
+  filter: drop-shadow(0 8px 12px rgba(38, 30, 20, 0.28));
+  animation: to-top-bounce 0.6s ease;
+  transform: translateY(-4px);
+}
+@keyframes to-top-bounce {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-10px); }
+  70%  { transform: translateY(-2px); }
+  100% { transform: translateY(-4px); }
 }
 
 /* Responsive */

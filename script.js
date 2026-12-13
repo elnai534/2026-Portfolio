@@ -23,3 +23,8 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.25 });
 videos.forEach((v) => io.observe(v));
+
+// Back to top.
+document.querySelector('.to-top').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
