@@ -86,8 +86,13 @@ function openCase(card) {
   const startAt = card.querySelector('video') ? card.querySelector('video').currentTime : 0;
   if (media.tagName === 'VIDEO') {
     // Carry on from the moment the card's video was at, instead of starting over.
-    const seek = () => { try { media.currentTime = startAt; } catch (e) {} };
-    media.addEventListener('loadedmetadata', seek, { once: true });
+    const openedAt = performance.now();
+    const expected = () => (startAt + (performance.now() - openedAt) / 1000) % (media.duration || Infinity);
+    const seek = () => { try { media.currentTime = expected(); } catch (e) {} };
+    // Chrome and Safari can restart a fresh video when it starts loading, so check a few times.
+    ['loadedmetadata', 'loadeddata', 'canplay', 'playing'].forEach((evt) =>
+      media.addEventListener(evt, () => { if (Math.abs(media.currentTime - expected()) > 0.4) seek(); }, { once: true })
+    );
     media.removeAttribute('preload');
     media.autoplay = true;
     media.muted = true;
