@@ -305,4 +305,15 @@ themeBtn.addEventListener('click', () => {
   themeTimer = setTimeout(() => document.documentElement.classList.remove('theme-fade'), 600);
   applyTheme(next);
   try { localStorage.setItem('theme', next); } catch (e) {}
+  // The sun spins and pops as the theme changes.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    themeBtn.querySelector('img').animate(
+      [
+        { transform: 'rotate(0deg) scale(1)' },
+        { transform: 'rotate(180deg) scale(0.6)', offset: 0.5 },
+        { transform: 'rotate(360deg) scale(1)' },
+      ],
+      { duration: 520, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }
+    );
+  }
 });
