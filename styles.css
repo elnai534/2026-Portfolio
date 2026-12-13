@@ -86,33 +86,13 @@ a { color: inherit; text-decoration: none; }
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
-  /* The button is a little sky: a starry night underneath, with a daytime sky laid over it. */
-  background:
-    radial-gradient(1px 1px at 22% 30%, #fff, transparent),
-    radial-gradient(1.2px 1.2px at 72% 22%, #fff, transparent),
-    radial-gradient(1px 1px at 82% 64%, #fff, transparent),
-    radial-gradient(1px 1px at 28% 74%, #fff, transparent),
-    radial-gradient(0.8px 0.8px at 55% 50%, #fff, transparent),
-    linear-gradient(180deg, #171c3a, #2c3262);
-  background-clip: padding-box; /* keep the night sky from showing through the border in daytime */
+  background: var(--card);
   box-shadow: 0 8px 12px rgba(38, 30, 20, 0.1), 0 1px 1px rgba(38, 30, 20, 0.04);
   cursor: pointer;
   overflow: hidden; /* the sun and moon slip below the button's edge like a horizon */
 }
-.header__button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 78% 24%, rgba(255, 226, 150, 0.95), transparent 58%),
-    linear-gradient(180deg, #bfe1ff 0%, #fff2d9 100%);
-  transition: opacity 0.7s ease; /* day fades out into night and back */
-}
-:root[data-theme="dark"] .header__button::before { opacity: 0; }
-.header__button .theme-icon { position: relative; z-index: 1; grid-area: 1 / 1; will-change: transform, opacity; }
+.header__button .theme-icon { grid-area: 1 / 1; }
 .header__button .theme-icon { transform-origin: 50% 195%; } /* pivot below the button, so each icon swings on a wheel */
-.theme-icon--sun { filter: drop-shadow(0 0 3px rgba(255, 168, 40, 0.6)); }
 .theme-icon.is-hidden { transform: rotate(-85deg); opacity: 0; }
 
 /* Grid */
@@ -492,6 +472,5 @@ a.card { display: block; }
   --icon-filter: invert(1);
 }
 :root[data-theme="dark"] .header__button img { filter: var(--icon-filter); }
-:root[data-theme="dark"] .header__button .theme-icon--moon { filter: var(--icon-filter) drop-shadow(0 0 3px rgba(255, 255, 255, 0.4)); }
 :root[data-theme="dark"] .badge--expand { background: rgba(31, 30, 28, 0.92); color: #f2efe9; }
 :root[data-theme="dark"] .tools img[src*="github"] { filter: invert(1); } /* black logo on a dark card */
