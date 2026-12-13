@@ -336,10 +336,10 @@ themeBtn.addEventListener('click', () => {
   const to = next === 'dark' ? moonIcon : sunIcon; // the one that rises
   applyTheme(next);
   try { localStorage.setItem('theme', next); } catch (e) {}
-  // One icon sinks below the button's edge while the other rises from the other side.
+  // The icons ride a wheel: one swings off to the right while the other swings in from the left.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const opts = { duration: 700, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
-    from.animate([{ transform: 'translate(0, 0)', opacity: 1, offset: 0 }, { transform: 'translate(5px, 12px)', opacity: 0.9, offset: 0.45 }], opts);
-    to.animate([{ transform: 'translate(-9px, 30px) rotate(-25deg)', opacity: 0, offset: 0 }], { ...opts, delay: 80, fill: 'backwards' });
+    const opts = { duration: 650, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
+    from.animate([{ transform: 'rotate(0deg)', opacity: 1 }, { transform: 'rotate(85deg)', opacity: 0 }], opts);
+    to.animate([{ transform: 'rotate(-85deg)', opacity: 0 }, { transform: 'rotate(0deg)', opacity: 1 }], opts);
   }
 });
