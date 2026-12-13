@@ -134,7 +134,7 @@ a.card { display: block; }
 .card[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Filtered view: boxes repack into the grid instead of keeping their spots */
-.grid { transition: opacity 0.14s ease; }
+.grid { transition: opacity 0.18s ease; }
 .grid.is-switching { opacity: 0; }
 .grid.is-filtered .card {
   grid-column: auto / span var(--c);

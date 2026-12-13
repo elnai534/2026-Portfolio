@@ -206,13 +206,19 @@ function applyFilter(name) {
 function setFilter(name, push = true) {
   if (push) history.replaceState(null, '', name === 'all' ? location.pathname : '#' + name);
   if (reduceMotion.matches) { applyFilter(name); window.scrollTo(0, 0); return; }
-  grid.classList.add('is-switching'); // quick fade out, swap, fade in
+  grid.classList.add('is-switching'); // fade out, swap, then boxes rise in one after another
   clearTimeout(filterTimer);
   filterTimer = setTimeout(() => {
     applyFilter(name);
     window.scrollTo(0, 0);
     grid.classList.remove('is-switching');
-  }, 140);
+    boxes.filter((b) => !b.hidden).forEach((b, i) =>
+      b.animate(
+        [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 420, delay: i * 45, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+      )
+    );
+  }, 180);
 }
 links.forEach((l) => l.addEventListener('click', (e) => {
   e.preventDefault();
