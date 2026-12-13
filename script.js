@@ -60,7 +60,14 @@ function morph(r, to, radius, mediaH = to.height) {
     clipPath: `inset(${wy}px ${wx}px ${bottom}px ${wx}px round ${radius / s}px)`,
   };
 }
-const FULL = { transform: 'none', clipPath: 'inset(0px round 28px)' };
+const FULL = { transform: 'none', clipPath: 'inset(0px round 24px)' }; // the picture card, at rest
+// The outer card is always laid out full size too; to look like box `r` it shows only a window of
+// itself shaped like `r` (clip-path), and the window grows to the whole card. P is its resting rect.
+function sheet(r, P) {
+  const t = r.top - P.top, l = r.left - P.left;
+  return { clipPath: `inset(${t}px ${P.width - l - r.width}px ${P.height - t - r.height}px ${l}px round 32px)` };
+}
+const FULL_SHEET = { clipPath: 'inset(0px round 32px)' };
 
 function openCase(card) {
   if (finishClose) finishClose(); // clicking another box mid-close: wrap that close up first
@@ -106,7 +113,6 @@ function openCase(card) {
   const tpl = card.dataset.case && document.getElementById('case-' + card.dataset.case);
   caseEl.querySelector('.case__content').replaceChildren(...(tpl ? [tpl.content.cloneNode(true)] : []));
   caseEl.querySelector('.case__soon').hidden = !!tpl;
-  caseEl.querySelector('.case__body').scrollTop = 0;
   caseEl.hidden = false;
   document.documentElement.style.overflow = 'hidden';
   videos.forEach((v) => v.pause()); // one playing video at a time keeps the panel smooth
@@ -119,10 +125,16 @@ function openCase(card) {
   // The picture is a box of its own, as wide as the screen allows (even margins all round) and as
   // tall as the asset's own shape needs, so nothing is cropped. Picture and text scroll together.
   panel.style.setProperty('--ratio', nw && nh ? nw / nh : cr.width / cr.height);
-  caseEl.scrollTop = 0;
+  panel.scrollTop = 0;
   const mediaBox = caseEl.querySelector('.case__media');
   const to = mediaBox.getBoundingClientRect();
+  const P = panel.getBoundingClientRect();
   const ms = reduceMotion.matches ? 0 : 550;
+  // Card within a card: the box grows into the outer card, and the box's picture settles into
+  // place inside it as a card of its own.
+  panel.classList.add('is-morphing');
+  panel.animate([sheet(cr, P), FULL_SHEET], { duration: ms, easing: EASE }).finished.then(
+    () => { if (!closing) panel.classList.remove('is-morphing'); }, () => {});
   mediaBox.animate([morph(cr, to, 32, to.height), FULL], { duration: ms, easing: EASE });
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' });
   const late = { duration: ms * 0.6, delay: ms * 0.4, easing: 'ease-out', fill: 'backwards' };
@@ -130,7 +142,7 @@ function openCase(card) {
   caseEl.querySelector('.case__close').animate([{ opacity: 0 }, { opacity: 1 }], late);
   if (swap && ms) {
     // Different picture from the box: cross-fade into it, keeping the box visible underneath for a moment.
-    mediaBox.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms * 0.4, easing: 'ease-out', fill: 'backwards' });
+    panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms * 0.4, easing: 'ease-out', fill: 'backwards' });
     setTimeout(() => { if (openCard === card && !closing) card.style.visibility = 'hidden'; }, ms * 0.4);
   } else {
     card.style.visibility = 'hidden';
@@ -144,8 +156,9 @@ function closeCase() {
   const card = openCard;
   const mediaBox = caseEl.querySelector('.case__media');
   // Scrolled down, the picture is off screen, so there is nothing to shrink back: just fade out.
-  const scrolled = caseEl.scrollTop > 8;
+  const scrolled = panel.scrollTop > 8;
   const from = mediaBox.getBoundingClientRect();
+  const P = panel.getBoundingClientRect();
   const to = card.getBoundingClientRect();
   const ms = reduceMotion.matches ? 0 : scrolled ? 220 : 450;
   // The panel's video keeps playing while it shrinks, so park the card's video where the
@@ -167,6 +180,7 @@ function closeCase() {
     // Drop the close animations (fill: forwards) so they can't override the next open.
     caseEl.getAnimations({ subtree: true }).forEach((a) => a.cancel());
     caseEl.hidden = true;
+    panel.classList.remove('is-morphing');
     card.style.visibility = '';
     document.documentElement.style.overflow = '';
     caseEl.querySelector('.case__media').replaceChildren();
@@ -182,12 +196,18 @@ function closeCase() {
     el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: 'forwards' }));
   if (card.dataset.expandVideo && !scrolled && ms) {
     // Cross-fade back to the website video in the box as the picture settles into it.
-    mediaBox.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, delay: ms * 0.6, fill: 'forwards' });
+    panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, delay: ms * 0.6, fill: 'forwards' });
     setTimeout(() => { if (!finished) card.style.visibility = ''; }, ms * 0.6);
   }
-  const shrink = scrolled
-    ? panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' })
-    : mediaBox.animate([FULL, morph(to, from, 32, from.height)], { duration: ms, easing: EASE, fill: 'forwards' });
+  let shrink;
+  if (scrolled) {
+    shrink = panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' });
+  } else {
+    // The outer card closes down into the box while the picture settles back into it.
+    panel.classList.add('is-morphing');
+    panel.animate([FULL_SHEET, sheet(to, P)], { duration: ms, easing: EASE, fill: 'forwards' });
+    shrink = mediaBox.animate([FULL, morph(to, from, 32, from.height)], { duration: ms, easing: EASE, fill: 'forwards' });
+  }
   shrink.finished.then(done, done);
 }
 
@@ -199,8 +219,8 @@ document.querySelectorAll('.card[tabindex]').forEach((card) => {
   });
 });
 caseEl.querySelector('.case__close').addEventListener('click', closeCase);
-// Anywhere outside the picture, the text and the close button (the margin, the gap) closes it.
-caseEl.addEventListener('click', (e) => { if (!e.target.closest('.case__media, .case__body, .case__close')) closeCase(); });
+// Anywhere outside the outer card and the close button (the margin round it) closes it.
+caseEl.addEventListener('click', (e) => { if (!e.target.closest('.case__panel, .case__close')) closeCase(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCase(); });
 
 // Play brand videos only while visible; pause them off-screen.

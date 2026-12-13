@@ -364,22 +364,29 @@ a.card { display: block; }
 .footer a { text-decoration: underline; text-underline-offset: 3px; }
 .footer a:hover { color: var(--ink); }
 
-/* Case study panel */
+/* Case study: a card within a card. The outer card (the panel) fills the screen with the same margin
+   on every side and scrolls; inside it sit the picture, as a card of its own, and the text. */
 .case {
-  --case-m: clamp(12px, 2.2vw, 24px); /* the same margin on every side of the screen */
+  --case-m: clamp(12px, 2.2vw, 24px); /* margin round the outer card */
+  --case-pad: clamp(10px, 1.4vw, 18px); /* space between the outer card's edge and the picture */
   position: fixed; inset: 0; z-index: 30;
-  padding: var(--case-m);
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; /* picture and text scroll together */
 }
-.case::-webkit-scrollbar { display: none; }
 .case[hidden] { display: none; }
 .case__backdrop { position: fixed; inset: 0; background: rgba(20, 18, 15, 0.55); }
-.case__panel { position: relative; display: flex; flex-direction: column; gap: var(--case-m); }
-.case__media { position: relative; flex: none; aspect-ratio: var(--ratio, 1); overflow: hidden; border-radius: 28px; background: var(--chip); transform-origin: 0 0; will-change: transform, clip-path; }
+.case__panel {
+  position: fixed; inset: var(--case-m);
+  display: flex; flex-direction: column;
+  padding: var(--case-pad);
+  border-radius: 32px; background: var(--card);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+.case__panel::-webkit-scrollbar { display: none; }
+.case__panel.is-morphing { overflow: visible; } /* while it grows from / shrinks into a box, nothing may clip the picture */
+.case__media { position: relative; flex: none; aspect-ratio: var(--ratio, 1); overflow: hidden; border-radius: 24px; background: var(--chip); transform-origin: 0 0; will-change: transform, clip-path; }
 .case__media video, .case__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Screen-recording clips: bleed past the edges so a 1px capture border is cropped away */
 .case__media .card__video--bleed { inset: -2%; width: 104%; height: 104%; }
-.case__body { position: relative; flex: none; display: grid; gap: 20px 56px; padding: 28px 32px 32px; border-radius: 28px; background: var(--card); }
+.case__body { position: relative; flex: none; display: grid; gap: 20px 56px; padding: 28px clamp(8px, 1.4vw, 20px) 24px; }
 @media (min-width: 900px) { .case__body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .case__body h2 { font-size: 26px; font-weight: 700; line-height: 32px; }
 .case__blurb { margin-top: 8px; max-width: 640px; font-size: 16px; line-height: 24px; color: var(--ink-strong); }
@@ -397,8 +404,8 @@ a.card { display: block; }
 .case__soon { margin-top: 14px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .case__close {
   position: fixed;
-  top: calc(var(--case-m) + 16px);
-  right: calc(var(--case-m) + 16px);
+  top: calc(var(--case-m) + var(--case-pad) + 14px);
+  right: calc(var(--case-m) + var(--case-pad) + 14px);
   z-index: 2;
   display: grid;
   place-items: center;
