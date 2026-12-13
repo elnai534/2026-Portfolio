@@ -405,6 +405,7 @@ a.card:focus-visible .badge { opacity: 1; }
   background: none;
   cursor: pointer;
   border-radius: 50%;
+  overflow: hidden;
   transition: filter 0.2s, transform 0.2s;
 }
 .to-top:hover,
