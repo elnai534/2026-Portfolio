@@ -83,7 +83,11 @@ function openCase(card) {
   void tip.offsetWidth;
   tip.style.transition = '';
   const media = card.querySelector('video, img').cloneNode(true);
+  const startAt = card.querySelector('video') ? card.querySelector('video').currentTime : 0;
   if (media.tagName === 'VIDEO') {
+    // Carry on from the moment the card's video was at, instead of starting over.
+    const seek = () => { try { media.currentTime = startAt; } catch (e) {} };
+    media.addEventListener('loadedmetadata', seek, { once: true });
     media.removeAttribute('preload');
     media.autoplay = true;
     media.muted = true;
