@@ -90,7 +90,7 @@ function openCase(card) {
   const ms = reduceMotion.matches ? 0 : 550;
   panel.animate([morph(from, to, 32), FULL], { duration: ms, easing: EASE });
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' });
-  panel.querySelectorAll('.case__media, .case__body, .case__close').forEach((el) =>
+  panel.querySelectorAll('.case__body, .case__close').forEach((el) =>
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms * 0.6, delay: ms * 0.4, easing: 'ease-out', fill: 'backwards' }));
   card.style.visibility = 'hidden';
   caseEl.querySelector('.case__close').focus({ preventScroll: true });
