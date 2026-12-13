@@ -226,8 +226,20 @@ addEventListener('pageshow', retryVisible);
 );
 
 // Back to top.
-document.querySelector('.to-top').addEventListener('click', () => {
+document.querySelector('.to-top').addEventListener('click', (e) => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  // The arrow flies up out of the button and comes back in from below.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    e.currentTarget.querySelector('svg').animate(
+      [
+        { transform: 'translateY(0)', opacity: 1, offset: 0 },
+        { transform: 'translateY(-26px)', opacity: 0, offset: 0.4 },
+        { transform: 'translateY(26px)', opacity: 0, offset: 0.41 },
+        { transform: 'translateY(0)', opacity: 1, offset: 1 },
+      ],
+      { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+  }
 });
 
 // Nav: filter the boxes by tag (each box lists its tags in data-tags).
