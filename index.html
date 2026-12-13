@@ -154,17 +154,150 @@
 
   <!-- Case study text, shown under the picture when a box opens (see openCase in script.js) -->
   <template id="case-alpha-hub">
-    <p class="case__meta">UX/UI Designer · May 2025 – present</p>
-    <p class="case__lead">Led end-to-end UX/UI for the core platform modules, turning complex requirements into intuitive flows and interfaces that improve usability and engagement for investors and operators.</p>
-    <ul class="case__stats">
-      <li><b>40%</b><span>Faster handoff</span><small>Design → dev time</small></li>
-      <li><b>27%</b><span>Feature adoption</span><small>After nav iteration</small></li>
-      <li><b>80%</b><span>MVP progress</span><small>Build completion</small></li>
-    </ul>
-    <p class="case__label">Process</p>
-    <ul class="case__chips"><li>Discover &amp; frame</li><li>Research &amp; insight</li><li>IA, flows &amp; wireframes</li><li>Prototype &amp; validate</li><li>Design system &amp; tokens</li><li>Handoff, QA &amp; measurement</li></ul>
-    <p class="case__label">Tools</p>
-    <ul class="case__chips"><li>Figma</li><li>Adobe CC</li><li>Asana</li></ul>
+    <div class="cs">
+      <header class="cs-intro">
+        <p class="cs-sub">The Operating System for Private Capital Markets</p>
+        <p class="case__meta">Elina Chin · Lead UX/UI Designer &amp; Product Owner · May 2025 – Present</p>
+        <ul class="case__chips"><li>Private Capital</li><li>B2B platform</li></ul>
+      </header>
+
+      <section class="cs-tldr">
+        <span class="cs-tag">TL;DR</span>
+        <p>I led product design for Alpha Hub from its first concepts through launch. I designed secure sign-in and a personalized Marketplace, a DealFlow pipeline for tracking opportunities, and a private Data Room for reviewing sensitive documents. I built the Figma design system that supports all three user roles.</p>
+        <p>Research and design iterations contributed to a <mark>60% increase in feature adoption</mark>. Working directly with engineering, I helped cut design-to-development turnaround by <mark>40%</mark>.</p>
+        <ul class="cs-bignums">
+          <li><b>60%</b><span>increase in feature adoption</span></li>
+          <li><b>40%</b><span>faster design-to-dev turnaround</span></li>
+          <li><b>3</b><span>user roles, one design system</span></li>
+        </ul>
+        <p>My software development background shaped how I worked with engineering. For uploads, I paired the prototype with specifications showing file selection, progress, and confirmation. That gave engineers a shared reference for what people should see before, during, and after an upload.</p>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">The Problem</span>
+        <h3 class="cs-h">A fragmented experience in an already complex industry.</h3>
+        <p>Private capital dealmaking is an inherently complex process, made increasingly difficult by outdated software, disconnected tools, and interfaces that often overlook the needs of their users.</p>
+        <p>Issuers, allocators, and intermediaries rely on a combination of spreadsheets, email threads, document-sharing platforms, and relationship management tools to facilitate a single transaction. Moving between these systems creates unnecessary friction, fragmented communication, and limited visibility throughout the investment lifecycle.</p>
+        <div class="cs-tangle" role="img" aria-label="Spreadsheets, email threads, document sharing and relationship tools merge into one Alpha Hub">
+          <span>Spreadsheets</span><span>Email threads</span><span>Doc sharing</span><span>CRM tools</span>
+          <i aria-hidden="true">→</i>
+          <strong>Alpha Hub</strong>
+        </div>
+        <p>Alpha Hub was created to simplify this process through a unified, user-centered platform that brings investment discovery, communication, due diligence, and deal management into one connected experience.</p>
+        <ol class="cs-steps"><li>Investment discovery</li><li>Communication</li><li>Due diligence</li><li>Deal management</li></ol>
+        <p>The vision was to support the entire investment lifecycle, from initial contact through investment and vesting, while accommodating the distinct needs of all three participants.</p>
+        <ul class="case__chips cs-roles"><li>Issuers</li><li>Allocators</li><li>Intermediaries</li></ul>
+      </section>
+
+      <aside class="cs-hmw">
+        <span class="cs-tag cs-tag--light">The Design Challenge</span>
+        <p>How might we simplify the complexities of private capital dealmaking through a unified, intuitive platform that adapts to the needs of issuers, allocators, and intermediaries?</p>
+      </aside>
+
+      <section class="cs-sec">
+        <span class="cs-tag">My role</span>
+        <p>I established Alpha Hub’s UX/UI practice, defined the visual direction, and owned the experience across the platform.</p>
+        <div class="cs-duo">
+          <div class="cs-mini"><b>As Product Owner</b><span>I worked with stakeholders to clarify what each role needed.</span></div>
+          <div class="cs-mini"><b>As lead designer</b><span>I mapped those requirements into user flows, prototyped interactions, and worked with engineers through implementation and launch.</span></div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">Research and iteration</span>
+        <h3 class="cs-h">Understanding what people expected to happen</h3>
+        <p>I used interviews and usability tests to understand how participants interpreted financial information and chose their next action. After launch, I reviewed session recordings and heatmaps to see where people hesitated, clicked repeatedly, or clicked something that didn’t respond.</p>
+        <p>A repeated click could mean someone expected an element to be interactive or that they missed the feedback after an action. Those are two different questions to investigate in testing.</p>
+        <div class="cs-duo cs-click">
+          <div class="cs-mini"><i aria-hidden="true">👆 👆</i><b>“It should be clickable”</b><span>They expected the element to be interactive.</span></div>
+          <div class="cs-mini"><i aria-hidden="true">👀 ?</i><b>“Did that work?”</b><span>They missed the feedback after an action.</span></div>
+        </div>
+        <p>The distinction mattered because each explanation called for a different design response.</p>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">Four connected product decisions</span>
+
+        <article class="cs-dec">
+          <div class="cs-dec__head"><span class="cs-num">01</span><div><p class="cs-kicker">Secure sign-in and a personalized Marketplace</p><h4>How much of the product should change when a different person signs in?</h4></div></div>
+          <p>I designed the secure sign-in experience so people enter a Marketplace tailored to their account and role. During setup, I grouped requirements into Identity, Profile, and Documents. A progress indicator shows what’s complete, and upload feedback confirms when a document has been received.</p>
+          <ol class="cs-progress" aria-label="Setup progress"><li class="is-done">Identity</li><li class="is-done">Profile</li><li>Documents</li></ol>
+          <p>I kept Marketplace and Messages in the same positions for everyone. The middle destination changes to reflect the work each person comes back to do.</p>
+          <div class="cs-navs">
+            <div class="cs-navrow"><div><b>Issuer</b><small>Manage opportunities and fundraising</small></div><div class="cs-pillnav"><span>Marketplace</span><span class="is-on">My Deals</span><span>Messages</span></div></div>
+            <div class="cs-navrow"><div><b>Allocator</b><small>Track investments under consideration</small></div><div class="cs-pillnav"><span>Marketplace</span><span class="is-on">DealFlow</span><span>Messages</span></div></div>
+            <div class="cs-navrow"><div><b>Intermediary</b><small>Manage client relationships</small></div><div class="cs-pillnav"><span>Marketplace</span><span class="is-on">Clients</span><span>Messages</span></div></div>
+          </div>
+          <p>This gave each role a direct route to its work while letting the team maintain one navigation component with three variants.</p>
+        </article>
+
+        <article class="cs-dec">
+          <div class="cs-dec__head"><span class="cs-num">02</span><div><p class="cs-kicker">Marketplace</p><h4>Which details earn a place on the deal card?</h4></div></div>
+          <p>I designed the card around the first decision an investor makes — whether an opportunity deserves a closer look. Company name and location establish identity. Funding stage, industry, and minimum investment help investors check fit across multiple cards.</p>
+          <div class="cs-deal" role="img" aria-label="Illustrative deal card: 85% funded, $17M of a $20M target, and a separate 92% Alpha-IQ match">
+            <div class="cs-deal__top">
+              <span class="cs-logo" aria-hidden="true">C</span>
+              <div><b>Company name</b><small>City, Province</small></div>
+              <span class="cs-match"><span class="cs-pin">B</span><b>92%</b><small>Alpha-IQ match<br>Strong match</small></span>
+            </div>
+            <ul class="cs-meta"><li>Funding stage</li><li>Industry</li><li>Minimum investment</li></ul>
+            <div class="cs-fund"><span class="cs-pin">A</span><div class="cs-bar"><i style="--p:85%"></i></div><small><b>$17M</b> committed of $20M target · 85% funded</small></div>
+          </div>
+          <ul class="cs-legend"><li><span class="cs-pin">A</span>How far the raise has progressed</li><li><span class="cs-pin">B</span>How closely the opportunity matches the investor</li></ul>
+          <p>Two numbers on the card needed particular care. A deal could be 85% funded and have a 92% Alpha-IQ match. Both percentages look important, but they answer different questions.</p>
+          <p>I paired funding progress with the underlying amounts, such as $17M committed toward a $20M target, and a horizontal bar. The match score has its own label and a short description, such as “Strong match.” Keeping these signals visually distinct helps investors tell how far the raise has progressed and how closely the opportunity matches their profile.</p>
+        </article>
+
+        <article class="cs-dec">
+          <div class="cs-dec__head"><span class="cs-num">03</span><div><p class="cs-kicker">DealFlow pipeline</p><h4>When does browsing become active evaluation?</h4></div></div>
+          <p>Bookmarking a deal and deciding to evaluate it represent different levels of interest. I kept both actions available and gave Add to DealFlow the most visual weight on the allocator’s card.</p>
+          <div class="cs-actions" role="img" aria-label="Three actions on a card: Bookmark, Add to DealFlow (emphasised) and Message">
+            <span class="cs-btn cs-btn--ghost">☆ Bookmark</span><span class="cs-btn cs-btn--primary">＋ Add to DealFlow</span><span class="cs-btn cs-btn--ghost">Message</span>
+          </div>
+          <p>A bookmark lets someone save an opportunity for later. Adding it to DealFlow brings it into the investor’s pipeline, where they can track its progress alongside other opportunities under review. Messaging remains available for investors who have a question before deciding.</p>
+          <p>That distinction also shaped the navigation. DealFlow has a permanent place beside the Marketplace, so returning investors can pick up their review without searching the listings again.</p>
+        </article>
+
+        <article class="cs-dec">
+          <div class="cs-dec__head"><span class="cs-num">04</span><div><p class="cs-kicker">Private Data Room</p><h4>What belongs behind an access boundary?</h4></div></div>
+          <p>A funding target helps investors compare deals. The financial documents supporting that target require a more private setting.</p>
+          <div class="cs-room" role="img" aria-label="The Marketplace shows funding target, stage and industry. The private Data Room holds financial documents and shows a new-document notification.">
+            <div class="cs-public"><small>Marketplace</small><span>Funding target</span><span>Stage</span><span>Industry</span></div>
+            <div class="cs-private"><small>Private Data Room</small><span class="cs-doc"><em>PDF</em>Financial statements</span><span class="cs-doc"><em>XLS</em>Cap table</span><span class="cs-doc"><em>PDF</em>Pitch deck</span><b class="cs-notif">New document added</b></div>
+          </div>
+          <p>I designed a secure Data Room where issuers can share sensitive deal materials with authorized participants. Investors with access can review the underlying documents as part of due diligence. A notification identifies when a document has been added, giving reviewers a reason to return.</p>
+          <p>The separation gives issuers a dedicated place for confidential material and keeps the Marketplace focused on the information investors need for an initial decision.</p>
+        </article>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">Design system and engineering</span>
+        <h3 class="cs-h">Deciding what stays consistent</h3>
+        <p>I built and maintain Alpha Hub’s Figma design library, including design tokens, typography, status colors, reusable components, interaction states, and brand guidelines.</p>
+        <div class="cs-duo">
+          <div class="cs-mini"><i aria-hidden="true">↔</i><b>Navigation changes by role</b><span>People have different responsibilities.</span></div>
+          <div class="cs-mini"><i aria-hidden="true">📌</i><b>Financial information stays put</b><span>People need to compare opportunities.</span></div>
+        </div>
+        <p>The navigation and the deal card illustrate two different uses of the system. I documented both decisions through component variants and specifications.</p>
+        <p>My background in software development shaped how I worked with engineers. I paired interactive prototypes with edge cases and implementation notes. For a document upload, for example, the handoff covered how users select a file, see progress, and confirm completion. Engineers could reference those states when implementing the interaction across the product.</p>
+        <ol class="cs-states">
+          <li><small>1 · Select</small><span class="cs-drop">Choose a file</span></li>
+          <li><small>2 · Progress</small><span class="cs-bar"><i style="--p:62%"></i></span></li>
+          <li><small>3 · Confirm</small><span class="cs-ok">✓ Received</span></li>
+        </ol>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">Outcomes</span>
+        <ul class="cs-results">
+          <li class="cs-result"><b>60%</b><div><strong>increase in feature adoption</strong><span>Research, usability testing, and iterative improvements across the platform</span></div></li>
+          <li class="cs-result"><b>40%</b><div><strong>reduction in design-to-development turnaround</strong><span>Reusable components, documented interaction states, and direct collaboration with engineering</span></div></li>
+          <li class="cs-result"><b>3</b><div><strong>roles supported</strong><span>Shared navigation with dedicated workspaces for issuers, allocators, and intermediaries</span></div></li>
+        </ul>
+        <p class="case__label">Tools</p>
+        <ul class="case__chips"><li>Figma</li><li>Adobe CC</li><li>Asana</li></ul>
+      </section>
+    </div>
   </template>
   <template id="case-coco">
     <p class="case__meta">CoCo Fresh Tea &amp; Juice, Calgary · Sept 2024 – May 2025</p>
