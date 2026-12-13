@@ -97,7 +97,7 @@ a { color: inherit; text-decoration: none; }
 .header__button .theme-icon { will-change: transform, opacity; }
 /* Tiny stars that twinkle in the button as night falls (added by script.js) */
 .theme-star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--ink); opacity: 0; pointer-events: none; }
-.theme-ray { position: absolute; left: calc(50% - 1.25px); top: calc(50% - 3.5px); width: 2.5px; height: 7px; border-radius: 2px; background: #ff9f1c; opacity: 0; pointer-events: none; }
+.theme-ray { position: absolute; left: calc(50% - 1.25px); top: calc(50% - 3.5px); width: 2.5px; height: 7px; border-radius: 2px; background: var(--ink); opacity: 0; pointer-events: none; }
 
 /* Hover: the button floats up a touch (no growing) and the visible icon sways on its wheel, hinting at the swing */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
