@@ -109,7 +109,7 @@ function closeCase() {
   finishClose = done;
   setTimeout(done, ms + 150); // animations pause in hidden tabs, so don't rely on them to finish
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
-  panel.querySelectorAll('.case__media, .case__body, .case__close').forEach((el) =>
+  panel.querySelectorAll('.case__body, .case__close').forEach((el) =>
     el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: 'forwards' }));
   panel.animate([{ ...frame(from), borderRadius: '28px' }, { ...frame(to), borderRadius: '32px' }], { duration: ms, easing: EASE, fill: 'forwards' })
     .finished.then(done, done);
