@@ -485,7 +485,6 @@ a.card { display: block; }
   --icon-filter: invert(1);
 }
 :root[data-theme="dark"] .header__button .theme-icon { filter: var(--icon-filter); }
-.sun-rays path { vector-effect: non-scaling-stroke; }
-.sun-rays { transform-origin: 9px 9px; }
+.sun-rays path { vector-effect: non-scaling-stroke; transform-origin: 9px 3px; } /* each ray grows outward from its inner end */
 :root[data-theme="dark"] .badge--expand { background: rgba(31, 30, 28, 0.92); color: #f2efe9; }
 :root[data-theme="dark"] .tools img[src*="github"] { filter: invert(1); } /* black logo on a dark card */
