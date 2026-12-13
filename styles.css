@@ -291,7 +291,7 @@ a.card:focus-visible .badge { opacity: 1; }
   gap: 8px;
   border-radius: 16px;
 }
-.tools img { object-fit: cover; }
+.tools img { width: 32px; height: 32px; object-fit: contain; }
 .tools span { font-size: 12px; font-weight: 500; line-height: 18px; color: var(--ink-strong); }
 
 /* Illustration */
