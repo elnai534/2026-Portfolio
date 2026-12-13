@@ -121,7 +121,7 @@ a.card { display: block; }
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .card:hover {
-    transform: translateY(-6px) scale(1.012);
+    transform: translateY(-6px);
     box-shadow: 0 24px 40px -18px rgba(38, 30, 20, 0.28), 0 2px 4px rgba(38, 30, 20, 0.05);
   }
   .card__video, .card--illustration img {
