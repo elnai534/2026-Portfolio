@@ -22,6 +22,7 @@
 <h1>Safari autoplay test</h1>
 <p>Open this in Safari and leave it a few seconds without touching it. Then tell me which boxes say PLAYING and which say PAUSED. Tap the page once and tell me if any change.</p>
 <p id="ua" class="what"></p>
+<p><button id="go" style="font:600 15px system-ui;padding:10px 16px;border-radius:999px;border:0;background:#8b8cf5;color:#14163a;cursor:pointer">Try play() from a click</button> <span id="gores" class="what"></span></p>
 <div class="grid">
   <div class="box">
     <video id="a" src="assets/videos/egg-animation.mp4" poster="assets/img/posters/egg-animation.jpg" autoplay loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" style="pointer-events:none"></video>
@@ -61,6 +62,16 @@ ids.forEach((id) => {
     el.className = 'st ' + (playing ? 'ok' : 'no');
     el.textContent = (playing ? 'PLAYING' : 'PAUSED') + '  t=' + v.currentTime.toFixed(1) + '  ready=' + v.readyState + (v.error ? '  error=' + v.error.code : '') + (err[id] ? '  play() ' + err[id] : '');
   }, 500);
+});
+document.getElementById('go').addEventListener('click', () => {
+  const out = [];
+  ids.forEach((id) => {
+    const v = document.getElementById(id);
+    v.muted = true;
+    const p = v.play();
+    if (p) p.then(() => { out.push(id.toUpperCase() + ' ok'); show(); }).catch((e) => { out.push(id.toUpperCase() + ' ' + e.name); show(); });
+  });
+  function show() { document.getElementById('gores').textContent = out.join('  ·  '); }
 });
 </script>
 </body>
