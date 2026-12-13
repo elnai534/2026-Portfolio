@@ -136,7 +136,14 @@ a.card:focus-visible .badge { opacity: 1; }
   grid-template-columns: 1fr 1fr;
   align-items: center;
 }
-.profile__photo img { width: 215px; height: 225px; margin: 0 auto; object-fit: cover; }
+.profile__photo {
+  height: calc(100% - 24px);
+  margin: 12px 0 12px 12px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+/* The source photo has a white frame baked in; scale it up to crop the frame away. */
+.profile__photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); }
 .profile__text { padding: 0 24px; }
 .profile__text h1 { font-size: 22px; font-weight: 700; line-height: 27.5px; margin-bottom: 9px; }
 .profile__text p { font-size: 18px; line-height: 22px; color: #000; }
