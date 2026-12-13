@@ -364,7 +364,7 @@ a.card { display: block; }
   will-change: transform, clip-path;
 }
 .case__media { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--chip); }
-.case__media video, .case__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.case__media video, .case__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .case__body { position: relative; z-index: 1; flex: none; padding: 28px 32px 32px; background: var(--card); }
 .case__body h2 { font-size: 26px; font-weight: 700; line-height: 32px; }
 .case__blurb { margin-top: 8px; max-width: 640px; font-size: 16px; line-height: 24px; color: var(--ink-strong); }

@@ -44,10 +44,17 @@ let finishClose = null; // finishes an in-progress close right away
 function frame(r) {
   return { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' };
 }
+// The panel is sized to the asset's own shape (plus the text below it) so nothing is cropped.
+let mediaRatio = 1;
 function targetRect() {
-  const w = Math.min(1100, innerWidth - 32);
-  const h = innerHeight - 48;
-  return { top: 24, left: (innerWidth - w) / 2, width: w, height: h };
+  const maxW = Math.min(1100, innerWidth - 32);
+  const maxH = innerHeight - 48;
+  const bodyH = caseEl.querySelector('.case__body').offsetHeight || 170;
+  let w = maxW;
+  let mh = w / mediaRatio;
+  if (mh + bodyH > maxH) { mh = Math.max(120, maxH - bodyH); w = Math.min(maxW, mh * mediaRatio); }
+  const h = mh + bodyH;
+  return { top: (innerHeight - h) / 2, left: (innerWidth - w) / 2, width: w, height: h };
 }
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
@@ -88,7 +95,14 @@ function openCase(card) {
   videos.forEach((v) => v.pause()); // one playing video at a time keeps the panel smooth
   if (media.tagName === 'VIDEO') { const p = media.play(); if (p) p.catch(() => {}); }
 
-  const from = card.getBoundingClientRect();
+  const src = card.querySelector('video, img');
+  const nw = src.videoWidth || src.naturalWidth;
+  const nh = src.videoHeight || src.naturalHeight;
+  const cr = card.getBoundingClientRect();
+  mediaRatio = nw && nh ? nw / nh : cr.width / cr.height;
+  // Measure the text block at full width first, then fit the panel around the asset.
+  Object.assign(panel.style, frame({ top: 0, left: 0, width: Math.min(1100, innerWidth - 32), height: innerHeight - 48 }));
+  const from = cr;
   const to = targetRect();
   Object.assign(panel.style, frame(to));
   const ms = reduceMotion.matches ? 0 : 550;
