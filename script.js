@@ -316,6 +316,8 @@ if (links.some((l) => l.dataset.filter === fromHash && fromHash !== 'all')) {
 const themeBtn = document.querySelector('.header__button');
 const sunIcon = themeBtn.querySelector('.theme-icon--sun');
 const moonIcon = themeBtn.querySelector('.theme-icon--moon');
+// Decode the moon up front so the very first click doesn't wait on it.
+if (moonIcon.decode) moonIcon.decode().catch(() => {});
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const dark = theme === 'dark';
