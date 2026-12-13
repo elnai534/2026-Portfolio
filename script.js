@@ -13,3 +13,13 @@ document.querySelectorAll('[data-follow]').forEach((el) => {
   });
   el.addEventListener('mouseleave', () => tip.classList.remove('is-visible'));
 });
+
+// Play brand videos only while visible; pause them off-screen.
+const videos = document.querySelectorAll('.card__video');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) target.play().catch(() => {});
+    else target.pause();
+  });
+}, { threshold: 0.25 });
+videos.forEach((v) => io.observe(v));
