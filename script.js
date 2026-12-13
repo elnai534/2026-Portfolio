@@ -9,7 +9,9 @@ document.querySelectorAll('[data-follow]').forEach((el) => {
     tip.classList.add('is-visible');
   });
   el.addEventListener('mousemove', (e) => {
-    tip.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 16}px)`;
+    const x = Math.min(e.clientX + 16, innerWidth - tip.offsetWidth - 12);
+    const y = Math.min(e.clientY + 16, innerHeight - tip.offsetHeight - 12);
+    tip.style.transform = `translate(${x}px, ${y}px)`;
   });
   el.addEventListener('mouseleave', () => tip.classList.remove('is-visible'));
 });
