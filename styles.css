@@ -365,27 +365,24 @@ a.card { display: block; }
 .footer a:hover { color: var(--ink); }
 
 /* Case study panel */
-.case { position: fixed; inset: 0; z-index: 30; }
-.case[hidden] { display: none; }
-.case__backdrop { position: absolute; inset: 0; background: rgba(20, 18, 15, 0.55); }
-.case__panel {
-  position: fixed;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--card);
-  transform-origin: 0 0;
-  will-change: transform, clip-path;
+.case {
+  --case-m: clamp(12px, 2.2vw, 24px); /* the same margin on every side of the screen */
+  position: fixed; inset: 0; z-index: 30;
+  padding: var(--case-m);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; /* picture and text scroll together */
 }
-.case__media { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--chip); }
+.case::-webkit-scrollbar { display: none; }
+.case[hidden] { display: none; }
+.case__backdrop { position: fixed; inset: 0; background: rgba(20, 18, 15, 0.55); }
+.case__panel { position: relative; display: flex; flex-direction: column; gap: var(--case-m); }
+.case__media { position: relative; flex: none; aspect-ratio: var(--ratio, 1); overflow: hidden; border-radius: 28px; background: var(--chip); transform-origin: 0 0; will-change: transform, clip-path; }
 .case__media video, .case__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Screen-recording clips: bleed past the edges so a 1px capture border is cropped away */
 .case__media .card__video--bleed { inset: -2%; width: 104%; height: 104%; }
-.case__body { position: relative; z-index: 1; flex: none; padding: 28px 32px 32px; background: var(--card); }
+.case__body { position: relative; flex: none; display: grid; gap: 20px 56px; padding: 28px 32px 32px; border-radius: 28px; background: var(--card); }
+@media (min-width: 900px) { .case__body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .case__body h2 { font-size: 26px; font-weight: 700; line-height: 32px; }
 .case__blurb { margin-top: 8px; max-width: 640px; font-size: 16px; line-height: 24px; color: var(--ink-strong); }
-.case__body { max-height: min(38vh, 340px); overflow-y: auto; } /* long case study text scrolls inside the panel */
 .case__meta { margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
 .case__lead, .case__text { margin-top: 10px; max-width: 680px; font-size: 15px; line-height: 22px; color: var(--ink-strong); }
 .case__text { margin-top: 4px; }
@@ -399,10 +396,10 @@ a.card { display: block; }
 .case__chips li { padding: 5px 12px; border-radius: 999px; background: var(--chip); font-size: 12px; line-height: 16px; }
 .case__soon { margin-top: 14px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .case__close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 1;
+  position: fixed;
+  top: calc(var(--case-m) + 16px);
+  right: calc(var(--case-m) + 16px);
+  z-index: 2;
   display: grid;
   place-items: center;
   width: 40px;

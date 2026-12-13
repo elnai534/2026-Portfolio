@@ -23,16 +23,18 @@ caseEl.className = 'case';
 caseEl.hidden = true;
 caseEl.innerHTML = `
   <div class="case__backdrop"></div>
+  <button class="case__close" type="button" aria-label="Close case study">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
   <article class="case__panel" role="dialog" aria-modal="true" aria-labelledby="case-title">
-    <button class="case__close" type="button" aria-label="Close case study">
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
     <div class="case__media"></div>
     <div class="case__body">
-      <h2 id="case-title"></h2>
-      <p class="case__blurb"></p>
+      <div class="case__head">
+        <h2 id="case-title"></h2>
+        <p class="case__blurb"></p>
+        <p class="case__soon">Full case study coming soon.</p>
+      </div>
       <div class="case__content"></div>
-      <p class="case__soon">Full case study coming soon.</p>
     </div>
   </article>`;
 document.body.appendChild(caseEl);
@@ -42,21 +44,6 @@ let openCard = null;
 let closing = false;
 let finishClose = null; // finishes an in-progress close right away
 
-function frame(r) {
-  return { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' };
-}
-// The panel is sized to the asset's own shape (plus the text below it) so nothing is cropped.
-let mediaRatio = 1;
-function targetRect() {
-  const maxW = Math.min(1100, innerWidth - 32);
-  const maxH = innerHeight - 48;
-  const bodyH = caseEl.querySelector('.case__body').offsetHeight || 170;
-  let w = maxW;
-  let mh = w / mediaRatio;
-  if (mh + bodyH > maxH) { mh = Math.max(120, maxH - bodyH); w = Math.min(maxW, mh * mediaRatio); }
-  const h = mh + bodyH;
-  return { top: (innerHeight - h) / 2, left: (innerWidth - w) / 2, width: w, height: h };
-}
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 // The panel is always laid out at its final size. To make it look like box `r`, scale it
@@ -117,24 +104,18 @@ function openCase(card) {
   const nw = src.videoWidth || src.naturalWidth;
   const nh = src.videoHeight || src.naturalHeight;
   const cr = card.getBoundingClientRect();
-  mediaRatio = nw && nh ? nw / nh : cr.width / cr.height;
-  // Measure the text block at full width first, then fit the panel around the asset.
-  Object.assign(panel.style, frame({ top: 0, left: 0, width: Math.min(1100, innerWidth - 32), height: innerHeight - 48 }));
-  const from = cr;
-  let to = targetRect();
-  // The text wraps differently at the final width, so measure again until the media area
-  // matches the asset's shape exactly (otherwise thin bars show around it).
-  for (let i = 0; i < 2; i++) {
-    Object.assign(panel.style, frame(to));
-    to = targetRect();
-  }
-  Object.assign(panel.style, frame(to));
+  // The picture is a box of its own, as wide as the screen allows (even margins all round) and as
+  // tall as the asset's own shape needs, so nothing is cropped. Picture and text scroll together.
+  panel.style.setProperty('--ratio', nw && nh ? nw / nh : cr.width / cr.height);
+  caseEl.scrollTop = 0;
+  const mediaBox = caseEl.querySelector('.case__media');
+  const to = mediaBox.getBoundingClientRect();
   const ms = reduceMotion.matches ? 0 : 550;
-  const mediaH = caseEl.querySelector('.case__media').offsetHeight;
-  panel.animate([morph(from, to, 32, mediaH), FULL], { duration: ms, easing: EASE });
+  mediaBox.animate([morph(cr, to, 32, to.height), FULL], { duration: ms, easing: EASE });
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' });
-  panel.querySelectorAll('.case__body, .case__close').forEach((el) =>
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms * 0.6, delay: ms * 0.4, easing: 'ease-out', fill: 'backwards' }));
+  const late = { duration: ms * 0.6, delay: ms * 0.4, easing: 'ease-out', fill: 'backwards' };
+  caseEl.querySelector('.case__body').animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], late);
+  caseEl.querySelector('.case__close').animate([{ opacity: 0 }, { opacity: 1 }], late);
   card.style.visibility = 'hidden';
   caseEl.querySelector('.case__close').focus({ preventScroll: true });
 }
@@ -143,10 +124,12 @@ function closeCase() {
   if (!openCard || closing) return;
   closing = true;
   const card = openCard;
-  const from = targetRect();
+  const mediaBox = caseEl.querySelector('.case__media');
+  // Scrolled down, the picture is off screen, so there is nothing to shrink back: just fade out.
+  const scrolled = caseEl.scrollTop > 8;
+  const from = mediaBox.getBoundingClientRect();
   const to = card.getBoundingClientRect();
-  Object.assign(panel.style, frame(from));
-  const ms = reduceMotion.matches ? 0 : 450;
+  const ms = reduceMotion.matches ? 0 : scrolled ? 220 : 450;
   // The panel's video keeps playing while it shrinks, so park the card's video where the
   // panel's will be when the animation ends. Then the card carries on without a rewind.
   const panelVideo = caseEl.querySelector('.case__media video');
@@ -177,11 +160,12 @@ function closeCase() {
   finishClose = done;
   setTimeout(done, ms + 150); // animations pause in hidden tabs, so don't rely on them to finish
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
-  panel.querySelectorAll('.case__body, .case__close').forEach((el) =>
+  [caseEl.querySelector('.case__body'), caseEl.querySelector('.case__close')].forEach((el) =>
     el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: 'forwards' }));
-  const mediaH = caseEl.querySelector('.case__media').offsetHeight;
-  panel.animate([FULL, morph(to, from, 32, mediaH)], { duration: ms, easing: EASE, fill: 'forwards' })
-    .finished.then(done, done);
+  const shrink = scrolled
+    ? panel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'forwards' })
+    : mediaBox.animate([FULL, morph(to, from, 32, from.height)], { duration: ms, easing: EASE, fill: 'forwards' });
+  shrink.finished.then(done, done);
 }
 
 document.querySelectorAll('.card[tabindex]').forEach((card) => {
@@ -192,7 +176,8 @@ document.querySelectorAll('.card[tabindex]').forEach((card) => {
   });
 });
 caseEl.querySelector('.case__close').addEventListener('click', closeCase);
-caseEl.querySelector('.case__backdrop').addEventListener('click', closeCase);
+// Anywhere outside the picture, the text and the close button (the margin, the gap) closes it.
+caseEl.addEventListener('click', (e) => { if (!e.target.closest('.case__media, .case__body, .case__close')) closeCase(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCase(); });
 
 // Play brand videos only while visible; pause them off-screen.
