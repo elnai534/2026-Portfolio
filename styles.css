@@ -148,7 +148,7 @@ a.card:focus-visible .badge { opacity: 1; }
 .profile__text p { font-size: 18px; line-height: 22px; color: #000; }
 
 /* Icon cards */
-.card--icon { display: grid; place-items: center; place-content: center; }
+.card.card--icon { display: grid; place-items: center; place-content: center; } /* .card.card--icon outranks a.card { display: block } */
 
 /* Gmail hover: envelope pops and wiggles, blurb slides up */
 .card--gmail .icon { transform-origin: 50% 80%; }
