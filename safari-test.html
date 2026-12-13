@@ -11,7 +11,7 @@
   p { margin: 0 0 14px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
   .box { background: #fff; border-radius: 16px; padding: 12px; }
-  video { display: block; width: 100%; aspect-ratio: 720 / 528; background: #ddd; border-radius: 10px; }
+  video { display: block; width: 100%; aspect-ratio: 720 / 528; object-fit: cover; background: #ddd; border-radius: 10px; }
   .name { font-weight: 700; margin-top: 8px; }
   .what { font-size: 12px; color: #74706b; }
   .st { margin-top: 6px; font: 600 13px ui-monospace, monospace; }
@@ -39,10 +39,14 @@
     <video id="d" data-src="assets/videos/egg-animation.mp4" poster="assets/img/posters/egg-animation.jpg" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video>
     <div class="name">D · how the portfolio does it</div><div class="what">src added by script, then play() from script</div><div class="st" id="sd"></div>
   </div>
+  <div class="box">
+    <video id="e" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" muted autoplay loop playsinline preload="auto"></video>
+    <div class="name">E · someone else's video</div><div class="what">a neutral sample clip (MDN), same attributes, hosted elsewhere</div><div class="st" id="se"></div>
+  </div>
 </div>
 <script>
 document.getElementById('ua').textContent = navigator.userAgent;
-const ids = ['a', 'b', 'c', 'd'];
+const ids = ['a', 'b', 'c', 'd', 'e'];
 const err = {};
 // D: the portfolio's way (script sets src, then calls play())
 const d = document.getElementById('d');
