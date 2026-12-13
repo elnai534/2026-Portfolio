@@ -31,6 +31,7 @@ caseEl.innerHTML = `
     <div class="case__body">
       <h2 id="case-title"></h2>
       <p class="case__blurb"></p>
+      <div class="case__content"></div>
       <p class="case__soon">Full case study coming soon.</p>
     </div>
   </article>`;
@@ -102,6 +103,11 @@ function openCase(card) {
   caseEl.querySelector('.case__media').replaceChildren(media);
   caseEl.querySelector('h2').textContent = card.getAttribute('aria-label');
   caseEl.querySelector('.case__blurb').textContent = card.dataset.follow || '';
+  // Boxes with a case study (data-case) show its text under the picture; the rest say it's coming.
+  const tpl = card.dataset.case && document.getElementById('case-' + card.dataset.case);
+  caseEl.querySelector('.case__content').replaceChildren(...(tpl ? [tpl.content.cloneNode(true)] : []));
+  caseEl.querySelector('.case__soon').hidden = !!tpl;
+  caseEl.querySelector('.case__body').scrollTop = 0;
   caseEl.hidden = false;
   document.documentElement.style.overflow = 'hidden';
   videos.forEach((v) => v.pause()); // one playing video at a time keeps the panel smooth

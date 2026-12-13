@@ -385,6 +385,18 @@ a.card { display: block; }
 .case__body { position: relative; z-index: 1; flex: none; padding: 28px 32px 32px; background: var(--card); }
 .case__body h2 { font-size: 26px; font-weight: 700; line-height: 32px; }
 .case__blurb { margin-top: 8px; max-width: 640px; font-size: 16px; line-height: 24px; color: var(--ink-strong); }
+.case__body { max-height: min(38vh, 340px); overflow-y: auto; } /* long case study text scrolls inside the panel */
+.case__meta { margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.case__lead, .case__text { margin-top: 10px; max-width: 680px; font-size: 15px; line-height: 22px; color: var(--ink-strong); }
+.case__text { margin-top: 4px; }
+.case__label { margin-top: 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.case__stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.case__stats li { display: flex; flex-direction: column; min-width: 130px; padding: 12px 16px; border-radius: 16px; background: var(--chip); }
+.case__stats b { font-size: 24px; line-height: 28px; font-weight: 700; color: var(--ink-strong); }
+.case__stats span { margin-top: 2px; font-size: 13px; line-height: 18px; font-weight: 600; }
+.case__stats small { font-size: 12px; line-height: 16px; color: var(--muted); }
+.case__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.case__chips li { padding: 5px 12px; border-radius: 999px; background: var(--chip); font-size: 12px; line-height: 16px; }
 .case__soon { margin-top: 14px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .case__close {
   position: absolute;

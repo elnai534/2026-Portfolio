@@ -54,7 +54,7 @@
     </a>
 
     <!-- Work -->
-    <div id="work" class="card card--project" data-tags="work" tabindex="0" aria-label="Alpha Hub" style="--cs:1;--c:2;--rs:2;--r:2"
+    <div id="work" class="card card--project" data-tags="work" tabindex="0" data-case="alpha-hub" aria-label="Alpha Hub" style="--cs:1;--c:2;--rs:2;--r:2"
          data-follow="Building a scalable fintech design system that reduced development turnaround by 40%. ⚡">
       <video class="card__video" data-src="assets/videos/alpha-hub-system.mp4" poster="assets/img/posters/alpha-hub-system.jpg" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-label="Alpha Hub design system video"></video>
       <span class="badge badge--expand" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"/></svg></span>
@@ -66,13 +66,13 @@
       <span class="badge"><img src="assets/icons/arrow-link.svg" alt="" width="14" height="14"></span>
     </a>
 
-    <div class="card card--project" tabindex="0" aria-label="CoCo Fresh Tea" data-tags="work" style="--cs:1;--c:2;--rs:4;--r:2"
+    <div class="card card--project" tabindex="0" data-case="coco" aria-label="CoCo Fresh Tea" data-tags="work" style="--cs:1;--c:2;--rs:4;--r:2"
          data-follow="Creating a consistent, reusable design system across mobile and web experiences.">
       <video class="card__video" data-src="assets/videos/coco-website.mp4" poster="assets/img/posters/coco-website.jpg" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-label="CoCo Fresh Tea brand video"></video>
       <span class="badge badge--expand" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"/></svg></span>
     </div>
 
-    <div class="card card--project" tabindex="0" aria-label="Alpha Hub" data-tags="work" style="--cs:3;--c:2;--rs:4;--r:2"
+    <div class="card card--project" tabindex="0" data-case="alpha-hub" aria-label="Alpha Hub" data-tags="work" style="--cs:3;--c:2;--rs:4;--r:2"
          data-follow="Breaking down complex investment workflows into intuitive, reusable interface components.">
       <video class="card__video" data-src="assets/videos/alpha-hub-breakdown.mp4" poster="assets/img/posters/alpha-hub-breakdown.jpg" muted autoplay loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-label="Alpha Hub design system breakdown video"></video>
       <span class="badge badge--expand" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"/></svg></span>
@@ -150,6 +150,38 @@
     <p>Designed &amp; built by Elina Chin</p>
     <p>© 2026 · California · <a href="assets/docs/Elina-Chin-Resume.pdf" target="_blank" rel="noopener">Résumé</a></p>
   </footer>
+
+
+  <!-- Case study text, shown under the picture when a box opens (see openCase in script.js) -->
+  <template id="case-alpha-hub">
+    <p class="case__meta">UX/UI Designer · May 2025 – present</p>
+    <p class="case__lead">Led end-to-end UX/UI for the core platform modules, turning complex requirements into intuitive flows and interfaces that improve usability and engagement for investors and operators.</p>
+    <ul class="case__stats">
+      <li><b>35%</b><span>Faster handoff</span><small>Design → dev time</small></li>
+      <li><b>27%</b><span>Feature adoption</span><small>After nav iteration</small></li>
+      <li><b>80%</b><span>MVP progress</span><small>Build completion</small></li>
+    </ul>
+    <p class="case__label">Process</p>
+    <ul class="case__chips"><li>Discover &amp; frame</li><li>Research &amp; insight</li><li>IA, flows &amp; wireframes</li><li>Prototype &amp; validate</li><li>Design system &amp; tokens</li><li>Handoff, QA &amp; measurement</li></ul>
+    <p class="case__label">Tools</p>
+    <ul class="case__chips"><li>Figma</li><li>Adobe CC</li><li>Asana</li></ul>
+  </template>
+  <template id="case-coco">
+    <p class="case__meta">CoCo Fresh Tea &amp; Juice, Calgary · Sept 2024 – May 2025</p>
+    <p class="case__lead">CoCo is a global bubble tea franchise founded in Taiwan in 1997, with over 5,000 outlets worldwide, including locations across Canada.</p>
+    <p class="case__label">Problem</p>
+    <p class="case__text">The Calgary division had no online presence.</p>
+    <p class="case__label">Solution</p>
+    <p class="case__text">A performant, accessible web app with a live menu, promos and a drink builder tailored to Calgary.</p>
+    <ul class="case__stats">
+      <li><b>↑60%</b><span>Sign-ups</span><small>User registration</small></li>
+      <li><b>↓30%</b><span>Order time</span><small>Open → submit</small></li>
+      <li><b>↑71%</b><span>CTR</span><small>Promo engagement</small></li>
+      <li><b>↑33%</b><span>Returning users</span><small>30-day cohort</small></li>
+    </ul>
+    <p class="case__label">Built with</p>
+    <ul class="case__chips"><li>TypeScript</li><li>Next.js</li><li>React</li><li>Node.js</li><li>Tailwind CSS</li></ul>
+  </template>
 
   <button class="to-top" type="button" aria-label="Back to top">
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5l5-5 5 5"/></svg>
