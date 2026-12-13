@@ -68,6 +68,7 @@ function openCase(card) {
   caseEl.querySelector('.case__blurb').textContent = card.dataset.follow || '';
   caseEl.hidden = false;
   document.documentElement.style.overflow = 'hidden';
+  videos.forEach((v) => v.pause()); // one playing video at a time keeps the panel smooth
   if (media.tagName === 'VIDEO') { const p = media.play(); if (p) p.catch(() => {}); }
 
   const from = card.getBoundingClientRect();
@@ -103,6 +104,7 @@ function closeCase() {
     openCard = null;
     closing = false;
     card.focus({ preventScroll: true });
+    retryVisible(); // resume the visible card videos
   };
   finishClose = done;
   setTimeout(done, ms + 150); // animations pause in hidden tabs, so don't rely on them to finish
@@ -132,7 +134,7 @@ const videos = document.querySelectorAll('.card__video');
 const visible = new Set();
 
 function tryPlay(v) {
-  if (!v.paused) return;
+  if (openCard || !v.paused) return; // background videos stay paused while a case study is open
   v.defaultMuted = true; // Safari checks the muted attribute/default, not just the property
   v.muted = true;
   const p = v.play();
