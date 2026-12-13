@@ -346,6 +346,7 @@ function applyFilter(name) {
     box.hidden = !all && !tags.includes(name);
   });
   grid.classList.toggle('is-filtered', !all);
+  grid.dataset.view = name;
   links.forEach((l) => {
     const on = l.dataset.filter === name;
     l.classList.toggle('is-active', on);

@@ -157,6 +157,14 @@ a.card { display: block; }
   grid-row: auto / span var(--r);
 }
 
+/* Desktop filtered views: each box has its own spot so the boxes fill the 4-column width with no gaps.
+   About and Side Quests are 4 x 2, Work is 4 x 4. */
+@media (min-width: 901px) {
+  .grid[data-view="about"] .card { grid-column: var(--ac) / span var(--c); grid-row: var(--ar) / span var(--r); }
+  .grid[data-view="work"] .card { grid-column: var(--wc) / span var(--c); grid-row: var(--wr) / span var(--r); }
+  .grid[data-view="side-quests"] .card { grid-column: var(--sc) / span var(--c); grid-row: var(--sr) / span var(--r); }
+}
+
 /* Hover badge: pops in at the corner on hover only */
 .badge {
   position: absolute;
@@ -622,7 +630,7 @@ a.card { display: block; }
 }
 /* Tablet: the toolkit stretches across the whole row, its tools in two rows of eight */
 @media (min-width: 561px) and (max-width: 900px) {
-  .card--toolkit { grid-column: 1 / -1; grid-row: auto / span 1; }
+  .grid .card.card--toolkit, .grid.is-filtered .card.card--toolkit { grid-column: 1 / -1; grid-row: auto / span 1; }
   .tools { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
