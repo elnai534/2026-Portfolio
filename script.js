@@ -147,12 +147,8 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCase(); });
 const videos = document.querySelectorAll('.card__video');
 const visible = new Set();
 
-let scrolling = false;
-let scrollTimer = 0;
-
 function tryPlay(v) {
-  // Background videos stay paused while a case study is open or the page is scrolling.
-  if (openCard || scrolling || !v.paused) return;
+  if (openCard || !v.paused) return; // background videos stay paused while a case study is open
   v.defaultMuted = true; // Safari checks the muted attribute/default, not just the property
   v.muted = true;
   const p = v.play();
@@ -174,14 +170,6 @@ videos.forEach((v) => {
     v.addEventListener(evt, () => { if (visible.has(v)) tryPlay(v); })
   );
 });
-
-// Decoding several videos while the page scrolls makes Chrome drop frames, so freeze them
-// during a scroll and resume a moment after it stops.
-addEventListener('scroll', () => {
-  if (!scrolling) { scrolling = true; videos.forEach((v) => v.pause()); }
-  clearTimeout(scrollTimer);
-  scrollTimer = setTimeout(() => { scrolling = false; retryVisible(); }, 140);
-}, { passive: true });
 
 // Last resort: keep nudging visible videos that Safari still holds paused.
 setInterval(retryVisible, 1500);
