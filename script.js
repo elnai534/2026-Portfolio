@@ -88,6 +88,8 @@ function closeCase() {
   const to = card.getBoundingClientRect();
   const ms = reduceMotion.matches ? 0 : 450;
   const done = () => {
+    // Drop the close animations (fill: forwards) so they can't override the next open.
+    caseEl.getAnimations({ subtree: true }).forEach((a) => a.cancel());
     caseEl.hidden = true;
     card.style.visibility = '';
     document.documentElement.style.overflow = '';
