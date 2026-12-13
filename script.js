@@ -161,7 +161,7 @@ const io = new IntersectionObserver((entries) => {
     if (isIntersecting) { visible.add(target); tryPlay(target); }
     else { visible.delete(target); target.pause(); }
   });
-}, { rootMargin: '300px 0px', threshold: 0 }); // start a little before the card scrolls into view
+}, { rootMargin: '80px 0px', threshold: 0.1 }); // only decode what is actually on screen
 videos.forEach((v) => {
   v.defaultMuted = true;
   v.muted = true;
