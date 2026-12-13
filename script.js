@@ -28,6 +28,7 @@ caseEl.innerHTML = `
   </button>
   <article class="case__panel" role="dialog" aria-modal="true" aria-labelledby="case-title">
     <div class="case__media"></div>
+    <div class="case__more"></div>
     <div class="case__body">
       <div class="case__head">
         <h2 id="case-title"></h2>
@@ -107,6 +108,20 @@ function openCase(card) {
     media.playsInline = true;
   }
   caseEl.querySelector('.case__media').replaceChildren(media);
+  // More cards under the main picture: data-more-videos lists extra clips, one card each.
+  const more = caseEl.querySelector('.case__more');
+  moreObserver && moreObserver.disconnect();
+  more.replaceChildren(...(card.dataset.moreVideos || '').split(/\s+/).filter(Boolean).map((src) => {
+    const box = document.createElement('div');
+    box.className = 'case__extra';
+    const v = document.createElement('video');
+    v.dataset.src = src;
+    v.poster = src.replace('assets/videos/', 'assets/img/posters/').replace(/\.mp4$/, '.jpg');
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+    v.setAttribute('aria-label', card.getAttribute('aria-label') + ' video');
+    box.append(v);
+    return box;
+  }));
   caseEl.querySelector('h2').textContent = card.getAttribute('aria-label');
   caseEl.querySelector('.case__blurb').textContent = card.dataset.follow || '';
   // Boxes with a case study (data-case) show its text under the picture; the rest say it's coming.
@@ -138,7 +153,8 @@ function openCase(card) {
   mediaBox.animate([morph(cr, to, 32, to.height), FULL], { duration: ms, easing: EASE });
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' });
   const late = { duration: ms * 0.6, delay: ms * 0.4, easing: 'ease-out', fill: 'backwards' };
-  caseEl.querySelector('.case__body').animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], late);
+  [caseEl.querySelector('.case__more'), caseEl.querySelector('.case__body')].forEach((el) =>
+    el.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], late));
   caseEl.querySelector('.case__close').animate([{ opacity: 0 }, { opacity: 1 }], late);
   if (swap && ms) {
     // Different picture from the box: cross-fade into it, keeping the box visible underneath for a moment.
@@ -147,7 +163,22 @@ function openCase(card) {
   } else {
     card.style.visibility = 'hidden';
   }
+  watchMore();
   caseEl.querySelector('.case__close').focus({ preventScroll: true });
+}
+
+let moreObserver = null;
+function watchMore() {
+  const vids = [...caseEl.querySelectorAll('.case__extra video')];
+  if (!vids.length) return;
+  moreObserver = new IntersectionObserver((entries) => entries.forEach((en) => {
+    const v = en.target;
+    if (en.isIntersecting) {
+      if (!v.src) v.src = v.dataset.src;
+      const p = v.play(); if (p) p.catch(() => {});
+    } else v.pause();
+  }), { root: panel, rootMargin: '200px 0px' });
+  vids.forEach((v) => moreObserver.observe(v));
 }
 
 function closeCase() {
@@ -184,6 +215,8 @@ function closeCase() {
     card.style.visibility = '';
     document.documentElement.style.overflow = '';
     caseEl.querySelector('.case__media').replaceChildren();
+    moreObserver && moreObserver.disconnect();
+    caseEl.querySelector('.case__more').replaceChildren(); // also stops the extra videos
     openCard = null;
     closing = false;
     card.focus({ preventScroll: true });
@@ -192,7 +225,7 @@ function closeCase() {
   finishClose = done;
   setTimeout(done, ms + 150); // animations pause in hidden tabs, so don't rely on them to finish
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
-  [caseEl.querySelector('.case__body'), caseEl.querySelector('.case__close')].forEach((el) =>
+  [caseEl.querySelector('.case__more'), caseEl.querySelector('.case__body'), caseEl.querySelector('.case__close')].forEach((el) =>
     el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: 'forwards' }));
   if (card.dataset.expandVideo && !scrolled && ms) {
     // Cross-fade back to the website video in the box as the picture settles into it.
