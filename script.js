@@ -171,6 +171,27 @@ videos.forEach((v) => {
   );
 });
 
+// Keep only nearby videos loaded: attach a video's data half a screen before it scrolls in,
+// and release it again once it is far away, so a few videos are in memory instead of all.
+const attach = (v) => {
+  if (v.getAttribute('src')) return;
+  v.src = v.dataset.src;
+  v.load();
+};
+const detach = (v) => {
+  if (!v.getAttribute('src') || v === openCard?.querySelector('video')) return;
+  v.pause();
+  v.removeAttribute('src');
+  v.load(); // drops the buffered data; the poster stays visible
+};
+const nearIO = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => { if (isIntersecting) attach(target); });
+}, { rootMargin: '50% 0px' });
+const farIO = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => { if (!isIntersecting) detach(target); });
+}, { rootMargin: '150% 0px' });
+videos.forEach((v) => { nearIO.observe(v); farIO.observe(v); });
+
 // Last resort: keep nudging visible videos that Safari still holds paused.
 setInterval(retryVisible, 1500);
 
