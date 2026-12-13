@@ -343,5 +343,29 @@ themeBtn.addEventListener('click', () => {
     const opts = { duration: 650, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
     from.animate([{ transform: 'rotate(0deg)', opacity: 1 }, { transform: 'rotate(85deg)', opacity: 0 }], opts);
     to.animate([{ transform: 'rotate(-85deg)', opacity: 0 }, { transform: 'rotate(0deg)', opacity: 1 }], opts);
+    // The day/night feeling: a warm glow spreads out as the sun comes up, a cool one as night
+    // falls, and a few stars twinkle in the button.
+    const base = '0 8px 12px rgba(38, 30, 20, 0.1), 0 1px 1px rgba(38, 30, 20, 0.04)';
+    const glow = next === 'dark' ? '130, 145, 230' : '255, 184, 70';
+    themeBtn.animate(
+      [
+        { boxShadow: `${base}, 0 0 0 0 rgba(${glow}, 0.55)` },
+        { boxShadow: `${base}, 0 0 0 16px rgba(${glow}, 0)` },
+      ],
+      { duration: 800, easing: 'ease-out' }
+    );
+    if (next === 'dark') {
+      [[24, 26], [72, 20], [80, 66], [28, 76]].forEach(([x, y], i) => {
+        const star = document.createElement('span');
+        star.className = 'theme-star';
+        star.style.left = x + '%';
+        star.style.top = y + '%';
+        themeBtn.appendChild(star);
+        star.animate(
+          [{ opacity: 0, transform: 'scale(0.4)' }, { opacity: 1, transform: 'scale(1)', offset: 0.4 }, { opacity: 0, transform: 'scale(0.6)' }],
+          { duration: 900, delay: 250 + i * 110, easing: 'ease-in-out', fill: 'backwards' }
+        ).finished.then(() => star.remove(), () => star.remove());
+      });
+    }
   }
 });
