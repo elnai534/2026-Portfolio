@@ -21,7 +21,7 @@ const io = new IntersectionObserver((entries) => {
     if (isIntersecting) target.play().catch(() => {});
     else target.pause();
   });
-}, { threshold: 0.25 });
+}, { rootMargin: '300px 0px', threshold: 0 }); // start a little before the card scrolls into view
 videos.forEach((v) => io.observe(v));
 
 // Back to top.
