@@ -432,6 +432,13 @@ a.card { display: block; }
   .grid { grid-template-columns: 1fr; }
   .card { grid-column: auto; }
   .card--profile { grid-template-columns: 1fr; padding: 16px; }
+  /* Size each box to its asset instead of to fixed rows, so nothing is cropped or off-centre */
+  .grid { grid-auto-rows: auto; }
+  .card { grid-row: auto; }
+  .card--project, .card--illustration { aspect-ratio: 1 / 1; }
+  .card--tall { aspect-ratio: 3 / 4; }
+  .card--project[data-tags="side-quests"] { aspect-ratio: 4 / 3; }
+  .card--icon { aspect-ratio: 2 / 1; }
 }
 
 /* Light/dark switch: colors fade only while the toggle is animating */
