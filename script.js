@@ -60,13 +60,16 @@ const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 // The panel is always laid out at its final size. To make it look like box `r`, scale it
 // uniformly and crop it with clip-path, so animating costs a transform, not a re-layout.
-function morph(r, to, radius) {
-  const s = Math.max(r.width / to.width, r.height / to.height);
+// The panel's shape when it looks like the card (rect r). Only the media part of the panel is
+// shown, cropped the way the card crops it, so the hand-off to the real card has no jump.
+function morph(r, to, radius, mediaH = to.height) {
+  const s = Math.max(r.width / to.width, r.height / mediaH);
   const wx = (to.width - r.width / s) / 2;
-  const wy = (to.height - r.height / s) / 2;
+  const wy = (mediaH - r.height / s) / 2;
+  const bottom = to.height - wy - r.height / s;
   return {
     transform: `translate(${r.left - to.left - wx * s}px, ${r.top - to.top - wy * s}px) scale(${s})`,
-    clipPath: `inset(${wy}px ${wx}px ${wy}px ${wx}px round ${radius / s}px)`,
+    clipPath: `inset(${wy}px ${wx}px ${bottom}px ${wx}px round ${radius / s}px)`,
   };
 }
 const FULL = { transform: 'none', clipPath: 'inset(0px round 28px)' };
@@ -112,7 +115,8 @@ function openCase(card) {
   }
   Object.assign(panel.style, frame(to));
   const ms = reduceMotion.matches ? 0 : 550;
-  panel.animate([morph(from, to, 32), FULL], { duration: ms, easing: EASE });
+  const mediaH = caseEl.querySelector('.case__media').offsetHeight;
+  panel.animate([morph(from, to, 32, mediaH), FULL], { duration: ms, easing: EASE });
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' });
   panel.querySelectorAll('.case__body, .case__close').forEach((el) =>
     el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms * 0.6, delay: ms * 0.4, easing: 'ease-out', fill: 'backwards' }));
@@ -149,7 +153,8 @@ function closeCase() {
   caseEl.querySelector('.case__backdrop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
   panel.querySelectorAll('.case__body, .case__close').forEach((el) =>
     el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: 'forwards' }));
-  panel.animate([FULL, morph(to, from, 32)], { duration: ms, easing: EASE, fill: 'forwards' })
+  const mediaH = caseEl.querySelector('.case__media').offsetHeight;
+  panel.animate([FULL, morph(to, from, 32, mediaH)], { duration: ms, easing: EASE, fill: 'forwards' })
     .finished.then(done, done);
 }
 
