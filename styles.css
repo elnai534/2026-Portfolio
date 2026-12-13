@@ -513,6 +513,49 @@ a.card { display: block; }
 .cs-result b { font-size: 40px; line-height: 44px; font-weight: 700; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 55%, transparent) 62%); justify-self: start; }
 .cs-result strong { display: block; font-size: 16px; line-height: 21px; }
 .cs-result span { display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* CoCo case study extras */
+.cs-bigstat { display: grid; gap: 4px; padding: 20px 22px; border-radius: 26px; background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.cs-bigstat b { font-size: 56px; line-height: 60px; font-weight: 700; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 55%, transparent) 62%); justify-self: start; }
+.cs-bigstat p { font-size: 17px !important; line-height: 25px !important; font-weight: 600; }
+.cs-bigstat small { font-size: 12px; color: var(--muted); }
+.cs-scen .cs-mini b { font-size: 17px; line-height: 22px; }
+.cs-scen .cs-arrow { font-size: 18px; line-height: 20px; color: var(--muted); }
+.cs-scen .cs-mini:first-child, .cs-qs .cs-mini:nth-child(2) { background: var(--tint); }
+.cs-qs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 560px) { .cs-qs { grid-template-columns: 1fr; } }
+
+.cs-flavors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cs-flavor { display: grid; gap: 10px; padding: 12px; border-radius: 22px; background: var(--bg); color: #14163a; }
+.cs-flavor:nth-child(odd) { transform: rotate(-1.5deg); }
+.cs-flavor:nth-child(even) { transform: rotate(1.5deg) translateY(4px); }
+.cs-cup { display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; background: rgba(255, 255, 255, 0.55); font-size: 40px; }
+.cs-flavor div { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cs-flavor b { font-size: 15px; line-height: 18px; }
+.cs-go { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: #f77f1e; color: #fff; font-style: normal; font-size: 14px; line-height: 1; }
+
+.cs-compare { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 10px; }
+.cs-desk, .cs-phone { display: grid; gap: 8px; align-content: start; padding: 14px; border-radius: 22px; background: var(--chip); }
+.cs-desk small, .cs-phone small { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.cs-gridmock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cs-gridmock span { display: grid; gap: 6px; padding: 6px; border-radius: 12px; background: var(--bg); color: #14163a; }
+.cs-gridmock em { aspect-ratio: 1; border-radius: 8px; background: rgba(255, 255, 255, 0.55); }
+.cs-gridmock b { font-size: 11px; line-height: 14px; }
+.cs-listmock { display: grid; gap: 6px; padding: 8px; border-radius: 16px; background: var(--surface); }
+.cs-listmock li { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 8px; padding: 4px; border-radius: 10px; }
+.cs-listmock em { width: 30px; height: 30px; border-radius: 8px; background: var(--bg); }
+.cs-listmock b { font-size: 12px; line-height: 16px; }
+.cs-listmock .cs-go { width: 20px; height: 20px; font-size: 11px; }
+
+.cs-paths { display: grid; gap: 10px; padding: 16px; border-radius: 24px; background: var(--tint); }
+.cs-path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cs-path i { font-style: normal; color: var(--muted); }
+.cs-step { padding: 8px 14px; border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 16px; font-weight: 600; }
+.cs-order { padding: 8px 18px; border-radius: 999px; background: #f77f1e; color: #fff; font-size: 13px; line-height: 16px; }
+.cs-note { display: grid; gap: 4px; padding: 16px 18px; border-radius: 20px; border: 1.5px dashed var(--dot); }
+.cs-note b { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.cs-note p { font-size: 14px !important; line-height: 21px !important; }
+@media (max-width: 480px) { .cs-compare { grid-template-columns: 1fr; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .cs-mini, .cs-result, .cs-navrow { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .cs-mini:hover, .cs-result:hover, .cs-navrow:hover { transform: translateY(-3px); }

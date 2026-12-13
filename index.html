@@ -300,20 +300,140 @@
     </div>
   </template>
   <template id="case-coco">
-    <p class="case__meta">CoCo Fresh Tea &amp; Juice, Calgary · Sept 2024 – May 2025</p>
-    <p class="case__lead">CoCo is a global bubble tea franchise founded in Taiwan in 1997, with over 5,000 outlets worldwide, including locations across Canada.</p>
-    <p class="case__label">Problem</p>
-    <p class="case__text">The Calgary division had no online presence.</p>
-    <p class="case__label">Solution</p>
-    <p class="case__text">A performant, accessible web app with a live menu, promos and a drink builder tailored to Calgary.</p>
-    <ul class="case__stats">
-      <li><b>↑60%</b><span>Sign-ups</span><small>User registration</small></li>
-      <li><b>↓30%</b><span>Order time</span><small>Open → submit</small></li>
-      <li><b>↑71%</b><span>CTR</span><small>Promo engagement</small></li>
-      <li><b>↑33%</b><span>Returning users</span><small>30-day cohort</small></li>
-    </ul>
-    <p class="case__label">Tools</p>
-    <ul class="case__chips"><li>Figma</li><li>Adobe CC</li><li>TypeScript</li><li>Next.js</li><li>React</li><li>Node.js</li><li>Tailwind CSS</li></ul>
+    <div class="cs">
+      <header class="cs-intro">
+        <p class="cs-sub">Designing and building CoCo Calgary’s first website</p>
+        <p class="case__meta">Elina Chin · UX/UI Designer &amp; Front-End Developer</p>
+        <p class="case__meta">July 2024 – May 2025 · Calgary, Alberta · Small development team</p>
+        <ul class="case__chips"><li>UX research</li><li>UI design</li><li>Front-end development</li></ul>
+      </header>
+
+      <section class="cs-tldr">
+        <span class="cs-tag">TL;DR</span>
+        <p>I led UX research and design for CoCo Calgary’s first website and built the front end alongside a small development team. I took the project from customer interviews and early wireframes through deployment, then used analytics and A/B testing to refine the live experience. One change I designed and implemented was a simpler mobile navigation flow for customers ready to order.</p>
+        <p>After launch, bounce rate <mark>fell 16%</mark> and engagement with the Order button <mark>rose 23%</mark>.</p>
+        <ul class="cs-bignums">
+          <li><b>16%</b><span>lower bounce rate</span></li>
+          <li><b>23%</b><span>more Order button engagement</span></li>
+          <li><b>1st</b><span>website for CoCo Calgary</span></li>
+        </ul>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">The Problem</span>
+        <h3 class="cs-h">A missed opportunity to connect with customers.</h3>
+        <div class="cs-bigstat">
+          <b>85%</b>
+          <p>of American diners regularly check a restaurant’s menu online before deciding where to eat.</p>
+          <small>TouchBistro, 2024 U.S. Diner Trends Report</small>
+        </div>
+        <p>Despite its established presence in Calgary, CoCo lacked a dedicated website where customers could explore its menu, discover promotions, locate nearby stores, and place orders. Without a centralized digital presence, CoCo risked losing potential customers during a critical stage of their decision-making process.</p>
+        <ul class="case__chips cs-roles"><li>Explore the menu</li><li>Discover promotions</li><li>Find nearby stores</li><li>Place orders</li></ul>
+        <p>The goal was to establish CoCo Calgary’s first digital presence, creating an accessible, intuitive experience that reflected its existing brand identity while supporting customer acquisition, product discovery, and online ordering.</p>
+      </section>
+
+      <aside class="cs-hmw">
+        <span class="cs-tag cs-tag--light">The Design Challenge</span>
+        <p>How might we translate CoCo’s in-store experience into a digital platform that attracts new customers, encourages product discovery, and simplifies the journey from browsing to ordering?</p>
+      </aside>
+
+      <section class="cs-sec">
+        <span class="cs-tag">02 · Research</span>
+        <h3 class="cs-h">Starting without an existing site</h3>
+        <p>With no previous Calgary website to analyze, I began with customer interviews and surveys. I used stakeholder interviews to understand what the business needed to communicate, compared how other beverage brands organized their menus, and ran usability tests as the designs took shape.</p>
+        <ul class="case__chips cs-roles"><li>Customer interviews</li><li>Surveys</li><li>Stakeholder interviews</li><li>Menu comparisons</li><li>Usability tests</li></ul>
+        <p>I used two customer scenarios to guide the work.</p>
+        <div class="cs-duo cs-scen">
+          <div class="cs-mini"><i aria-hidden="true">💬</i><b>“I know what I want.”</b><span class="cs-arrow">→</span><span>Make ordering and store information easy to find.</span></div>
+          <div class="cs-mini"><i aria-hidden="true">🤔</i><b>“Help me choose.”</b><span class="cs-arrow">→</span><span>Make drinks easy to compare and put nutrition and customization information within reach.</span></div>
+        </div>
+        <p>These scenarios also gave me a way to evaluate the hierarchy. Could someone interested in a particular drink find it by name? Could someone unfamiliar with the menu make a choice from the photos and product details?</p>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">03 · Information architecture</span>
+        <h3 class="cs-h">Organizing the website around customer decisions</h3>
+        <p>I designed the full site, including the interactive menu, nutritional information, drink customization, online ordering, store locator, promotions, and careers pages.</p>
+        <ul class="case__chips cs-roles"><li>Interactive menu</li><li>Nutritional information</li><li>Drink customization</li><li>Online ordering</li><li>Store locator</li><li>Promotions</li><li>Careers</li></ul>
+        <p>The menu brought several of those features together. I grouped drinks into familiar categories, such as milk tea, fruit tea, and smoothies, so someone could narrow the selection before comparing individual products. From there, the design needed to answer three questions.</p>
+        <div class="cs-duo cs-qs">
+          <div class="cs-mini"><i aria-hidden="true">🔍</i><b>What’s in it?</b><span>Product details and nutritional information help customers evaluate a drink.</span></div>
+          <div class="cs-mini"><i aria-hidden="true">🎛️</i><b>Can I make it my own?</b><span>Customization gives customers a way to adjust their selection.</span></div>
+          <div class="cs-mini"><i aria-hidden="true">📍</i><b>Where can I get it?</b><span>The store locator and ordering flow connect the decision to a local shop.</span></div>
+        </div>
+        <p>Promotions gave returning customers another way to discover drinks. Careers had its own destination so applicants could reach hiring information independently of the menu.</p>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">04 · Responsive design</span>
+        <h3 class="cs-h">One drink card, two ways to browse</h3>
+        <p>The Milk Tea collection illustrates the balance I wanted between personality and consistency. Pearl sits against peach, Taro against lilac, and Matcha against pale green. The background changes with the flavour, while the name and orange arrow stay in predictable positions.</p>
+        <div class="cs-flavors" role="img" aria-label="Three milk tea cards: Pearl on peach, Taro on lilac, Matcha on pale green. The name and the orange arrow stay in the same place.">
+          <div class="cs-flavor" style="--bg:#ffd8bd"><span class="cs-cup">🧋</span><div><b>Pearl</b><i class="cs-go">→</i></div></div>
+          <div class="cs-flavor" style="--bg:#dccff7"><span class="cs-cup">🧋</span><div><b>Taro</b><i class="cs-go">→</i></div></div>
+          <div class="cs-flavor" style="--bg:#d3ecc6"><span class="cs-cup">🧋</span><div><b>Matcha</b><i class="cs-go">→</i></div></div>
+        </div>
+        <p>On desktop, I arranged the cards in a grid so people could compare drinks side by side. On a phone, shrinking the grid would squeeze the names. Stacking large cards vertically would make people scroll past one photograph at a time.</p>
+        <div class="cs-compare" role="img" aria-label="Desktop shows the cards in a grid. A phone shows a compact list with a thumbnail on the left, the drink name in the middle and the action on the right.">
+          <div class="cs-desk"><small>Desktop · grid</small>
+            <div class="cs-gridmock">
+              <span style="--bg:#ffd8bd"><em></em><b>Pearl</b></span><span style="--bg:#dccff7"><em></em><b>Taro</b></span><span style="--bg:#d3ecc6"><em></em><b>Matcha</b></span>
+            </div>
+          </div>
+          <div class="cs-phone"><small>Phone · compact list</small>
+            <ul class="cs-listmock">
+              <li><em style="--bg:#ffd8bd"></em><b>Pearl</b><i class="cs-go">→</i></li>
+              <li><em style="--bg:#dccff7"></em><b>Taro</b><i class="cs-go">→</i></li>
+              <li><em style="--bg:#d3ecc6"></em><b>Matcha</b><i class="cs-go">→</i></li>
+            </ul>
+          </div>
+        </div>
+        <p>I chose a compact mobile list. A thumbnail sits on the left, the drink name in the middle, and the action on the right. Regulars can scan a column of names, while first-time visitors can still see several drinks at once.</p>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">05 · Front-end development</span>
+        <h3 class="cs-h">What changed when I built the design</h3>
+        <p>I owned the front end and worked with a small development team to build and deploy the application using React, Next.js, TypeScript, Tailwind CSS, and Node.js.</p>
+        <ul class="case__chips cs-roles"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Node.js</li></ul>
+        <p>The menu was where my two roles overlapped most.</p>
+        <div class="cs-duo">
+          <div class="cs-mini"><i aria-hidden="true">🎨</i><b>In Figma</b><span>I could judge whether a single card gave the drink enough space.</span></div>
+          <div class="cs-mini"><i aria-hidden="true">💻</i><b>In the browser</b><span>I could see what that choice cost across an entire menu. A taller photograph on the first card pushed the next drink further down the screen.</span></div>
+        </div>
+        <p>I treated the drink name, image, and background as the parts that varied by product. The layout responded to the available width. That let me refine the desktop grid and mobile list while keeping the same visual cues across both.</p>
+        <div class="cs-duo">
+          <div class="cs-mini"><i aria-hidden="true">🧋</i><b>Varies by drink</b><span>Name, image and background.</span></div>
+          <div class="cs-mini"><i aria-hidden="true">↔</i><b>Responds to width</b><span>Desktop grid and mobile list, with the same visual cues in both.</span></div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">06 · Design iteration</span>
+        <h3 class="cs-h">A shorter path from browsing to ordering</h3>
+        <p>A customer comparing milk teas needs room to explore. Someone who already knows their order has a different priority — finding the Order button quickly.</p>
+        <div class="cs-paths" role="img" aria-label="Two starting points, one clear next step: a customer who knows their order goes straight to Order; a customer who is browsing picks a drink and then goes to Order.">
+          <div class="cs-path"><span class="cs-step">“I know my order.”</span><i aria-hidden="true">→</i><b class="cs-order">Order</b></div>
+          <div class="cs-path"><span class="cs-step">“I’m browsing.”</span><i aria-hidden="true">→</i><span class="cs-step">Pick a drink</span><i aria-hidden="true">→</i><b class="cs-order">Order</b></div>
+        </div>
+        <p>I simplified the mobile navigation to give customers a more direct route to Order. The design challenge was keeping the full menu easy to explore while reducing the steps between choosing a drink and starting an order.</p>
+        <p>As both the designer and front-end developer, I carried that change from the navigation design into the live site. My goal was to make the next step clear whether customers arrived with a favourite in mind or chose a drink while browsing.</p>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-tag">07 · Testing and impact</span>
+        <h3 class="cs-h">Measuring the experience after launch</h3>
+        <p>Once the site was live, I used Google Analytics to measure engagement and Microsoft Clarity heatmaps to see where customers clicked. I used those patterns to prioritize interface changes and compare variations through A/B testing.</p>
+        <ul class="case__chips cs-roles"><li>Google Analytics</li><li>Microsoft Clarity</li><li>A/B testing</li></ul>
+        <ul class="cs-results">
+          <li class="cs-result"><b>16%</b><div><strong>decrease in bounce rate</strong><span>Post-launch change</span></div></li>
+          <li class="cs-result"><b>23%</b><div><strong>increase in Order button engagement</strong><span>Post-launch change</span></div></li>
+        </ul>
+        <div class="cs-note"><b>Good to know</b><p>These figures reflect the combined changes across the site. The Order metric tracks interaction with the button, so it tells us how often customers took the first step toward ordering. Completed purchases would require separate checkout data.</p></div>
+        <p class="case__label">Tools</p>
+        <ul class="case__chips"><li>Figma</li><li>Adobe CC</li><li>TypeScript</li><li>Next.js</li><li>React</li><li>Node.js</li><li>Tailwind CSS</li></ul>
+      </section>
+    </div>
   </template>
 
   <button class="to-top" type="button" aria-label="Back to top">
