@@ -297,13 +297,13 @@ if (links.some((l) => l.dataset.filter === fromHash && fromHash !== 'all')) {
 
 // Light / dark toggle (header button). Light is the default.
 const themeBtn = document.querySelector('.header__button');
-const themeIcon = themeBtn.querySelector('img');
-const setThemeIcon = (dark) => { themeIcon.src = dark ? 'assets/icons/moon.svg' : 'assets/icons/header-button.svg'; };
-function applyTheme(theme, swapDelay = 0) {
+const sunIcon = themeBtn.querySelector('.theme-icon--sun');
+const moonIcon = themeBtn.querySelector('.theme-icon--moon');
+function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   const dark = theme === 'dark';
-  // Swap the sun and moon halfway through the spin, when the icon is at its smallest.
-  if (swapDelay) setTimeout(() => setThemeIcon(dark), swapDelay); else setThemeIcon(dark);
+  sunIcon.classList.toggle('is-hidden', dark);
+  moonIcon.classList.toggle('is-hidden', !dark);
   themeBtn.setAttribute('aria-pressed', String(dark));
   themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
 }
@@ -315,17 +315,14 @@ themeBtn.addEventListener('click', () => {
   document.documentElement.classList.add('theme-fade');
   clearTimeout(themeTimer);
   themeTimer = setTimeout(() => document.documentElement.classList.remove('theme-fade'), 600);
-  applyTheme(next, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260);
+  const from = next === 'dark' ? sunIcon : moonIcon; // the one that sets
+  const to = next === 'dark' ? moonIcon : sunIcon; // the one that rises
+  applyTheme(next);
   try { localStorage.setItem('theme', next); } catch (e) {}
-  // The sun spins and pops as the theme changes.
+  // One icon sinks below the button's edge while the other rises from the other side.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    themeBtn.querySelector('img').animate(
-      [
-        { transform: 'rotate(0deg) scale(1)' },
-        { transform: 'rotate(180deg) scale(0.6)', offset: 0.5 },
-        { transform: 'rotate(360deg) scale(1)' },
-      ],
-      { duration: 520, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }
-    );
+    const opts = { duration: 700, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
+    from.animate([{ transform: 'translate(0, 0)', opacity: 1, offset: 0 }, { transform: 'translate(5px, 12px)', opacity: 0.9, offset: 0.45 }], opts);
+    to.animate([{ transform: 'translate(-9px, 30px) rotate(-25deg)', opacity: 0, offset: 0 }], { ...opts, delay: 80, fill: 'backwards' });
   }
 });
