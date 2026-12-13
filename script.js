@@ -28,3 +28,20 @@ videos.forEach((v) => io.observe(v));
 document.querySelector('.to-top').addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+// Nav: highlight the section in view.
+const links = [...document.querySelectorAll('.nav__link')];
+const sections = ['about', 'work', 'side-quests'].map((id) => document.getElementById(id));
+function setActive(link) {
+  links.forEach((l) => l.classList.toggle('is-active', l === link));
+}
+function updateNav() {
+  if (window.scrollY < 80) return setActive(links[0]);
+  let current = links[1];
+  sections.forEach((sec, i) => {
+    if (sec.getBoundingClientRect().top <= 140) current = links[i + 1];
+  });
+  setActive(current);
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
