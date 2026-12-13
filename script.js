@@ -15,17 +15,19 @@ document.querySelectorAll('[data-follow]').forEach((el) => {
 });
 
 // Play brand videos only while visible; pause them off-screen.
-// Some browsers (iOS/Safari, low-power or data-saver modes) refuse autoplay. When that
-// happens the poster stays up, so retry the visible videos on the first click, tap or key.
+// Safari rejects play() while the page is hidden (background tab, restored tab) and in
+// low-power mode, so a rejected video is retried when the page becomes visible, when the
+// video has data, and on the first user gesture. The poster stays up until then.
 const videos = document.querySelectorAll('.card__video');
 const visible = new Set();
-let autoplayBlocked = false;
 
 function tryPlay(v) {
+  if (!v.paused) return;
   v.muted = true; // required for autoplay
   const p = v.play();
-  if (p) p.catch(() => { autoplayBlocked = true; });
+  if (p) p.catch(() => {});
 }
+const retryVisible = () => visible.forEach(tryPlay);
 
 const io = new IntersectionObserver((entries) => {
   entries.forEach(({ target, isIntersecting }) => {
@@ -33,14 +35,15 @@ const io = new IntersectionObserver((entries) => {
     else { visible.delete(target); target.pause(); }
   });
 }, { rootMargin: '300px 0px', threshold: 0 }); // start a little before the card scrolls into view
-videos.forEach((v) => io.observe(v));
+videos.forEach((v) => {
+  io.observe(v);
+  v.addEventListener('loadeddata', () => { if (visible.has(v)) tryPlay(v); });
+});
 
-['pointerdown', 'touchstart', 'keydown'].forEach((evt) =>
-  addEventListener(evt, () => {
-    if (!autoplayBlocked) return;
-    autoplayBlocked = false;
-    visible.forEach(tryPlay);
-  }, { passive: true })
+document.addEventListener('visibilitychange', () => { if (!document.hidden) retryVisible(); });
+addEventListener('pageshow', retryVisible);
+['pointerdown', 'touchend', 'click', 'keydown'].forEach((evt) =>
+  addEventListener(evt, retryVisible, { passive: true })
 );
 
 // Back to top.
