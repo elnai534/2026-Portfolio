@@ -134,7 +134,7 @@ a.card { display: block; }
 }
 .card[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Hover badge */
+/* Hover badge: pops in at the corner on hover only */
 .badge {
   position: absolute;
   top: 17px;
@@ -146,12 +146,30 @@ a.card { display: block; }
   border: 1px solid var(--line);
   border-radius: 50%;
   background: #fff;
+  color: #262626;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1)) drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.1));
   opacity: 0;
-  transition: opacity 0.2s;
+  transform: scale(0.6);
+  transition: opacity 0.2s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
 }
-a.card:hover .badge,
-a.card:focus-visible .badge { opacity: 1; }
+.card:hover .badge,
+.card:focus-visible .badge { opacity: 1; transform: none; }
+/* Expand button on boxes that open in place */
+.badge--expand {
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(250, 249, 247, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.badge--expand svg { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.card:hover .badge--expand svg { transform: scale(1.18); }
+/* No hover on touch screens: keep the button visible as a hint. */
+@media (hover: none) { .badge--expand { opacity: 1; transform: none; } }
 
 /* Profile */
 .card--profile {
@@ -419,4 +437,5 @@ a.card:focus-visible .badge { opacity: 1; }
   --icon-filter: invert(1);
 }
 :root[data-theme="dark"] .header__button img { filter: var(--icon-filter); }
+:root[data-theme="dark"] .badge--expand { background: rgba(31, 30, 28, 0.85); color: #f2efe9; }
 :root[data-theme="dark"] .tools img[src*="nextjs"] { filter: invert(1); } /* black logo on a dark card */
