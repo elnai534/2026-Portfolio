@@ -343,14 +343,11 @@ themeBtn.addEventListener('click', () => {
   const busy = themeBtn.classList.contains('is-switching');
   const pose = (el) => {
     const cs = getComputedStyle(el), m = new DOMMatrix(cs.transform);
-    return { transform: cs.transform, opacity: cs.opacity, angle: Math.atan2(m.b, m.a) * 180 / Math.PI };
+    const angle = Math.atan2(m.b, m.a) * 180 / Math.PI;
+    return { transform: `rotate(${angle}deg)`, opacity: cs.opacity, angle };
   };
   const fromStart = busy ? pose(from) : { transform: 'rotate(0deg)', opacity: 1, angle: 0 };
   const toStart = busy ? pose(to) : { transform: 'rotate(-85deg)', opacity: 0, angle: -85 };
-  // Caught mid-swing, the wheel turns back the way it came, so both icons keep turning the same way:
-  // an icon that was swinging in (left side) goes back out to the left, one swinging out comes back.
-  const fromBack = fromStart.angle < -0.5;
-  const fromEnd = { transform: fromBack ? 'rotate(-85deg)' : 'rotate(85deg)', opacity: 0 };
   themeBtn.getAnimations({ subtree: true }).filter((a) => !('transitionProperty' in a)).forEach((a) => a.cancel());
   const run = ++themeRun;
   applyTheme(next);
@@ -361,8 +358,12 @@ themeBtn.addEventListener('click', () => {
   const anims = [];
   // The icons ride a wheel: one swings off to the right while the other swings in from the left.
   const opts = { duration: 650, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
-  anims.push(from.animate([fromStart, fromEnd], opts));
-  anims.push(to.animate([toStart, { transform: 'rotate(0deg)', opacity: 1 }], opts));
+  anims.push(from.animate([fromStart, { transform: 'rotate(85deg)', opacity: 0 }], opts));
+  // The wheel only ever turns clockwise, even when clicked fast. An icon that was still swinging out
+  // (right side) carries on out of sight, around, and swings back in from the left.
+  anims.push(to.animate(toStart.angle > 0.5
+    ? [toStart, { transform: 'rotate(85deg)', opacity: 0, offset: 0.25 }, { transform: 'rotate(275deg)', opacity: 0, offset: 0.45 }, { transform: 'rotate(360deg)', opacity: 1 }]
+    : [toStart, { transform: 'rotate(0deg)', opacity: 1 }], opts));
   // Day: once the sun is in the middle, its rays stretch long, turn a little, and settle back.
   if (next === 'light') {
     // The rays stretch long (straight ones longest) while the whole burst turns an eighth of a
