@@ -262,6 +262,8 @@ a.card { display: block; }
   object-fit: cover;
   background: var(--chip);
 }
+/* Screen-recording clips: bleed past the edges so a 1px capture border is cropped away */
+.card__video--bleed { inset: -2%; width: 104%; height: 104%; }
 
 /* Employment + Education */
 .card--info { padding: 18px 20px; }
