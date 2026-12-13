@@ -343,7 +343,7 @@ themeBtn.addEventListener('click', () => {
     const opts = { duration: 650, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
     from.animate([{ transform: 'rotate(0deg)', opacity: 1 }, { transform: 'rotate(85deg)', opacity: 0 }], opts);
     to.animate([{ transform: 'rotate(-85deg)', opacity: 0 }, { transform: 'rotate(0deg)', opacity: 1 }], opts);
-    // The night feeling: a few stars twinkle in the button as the moon rises.
+    // Night: a few stars twinkle in the button as the moon rises. Day: rays burst out as the sun comes up.
     if (next === 'dark') {
       [[24, 26], [72, 20], [80, 66], [28, 76]].forEach(([x, y], i) => {
         const star = document.createElement('span');
@@ -356,6 +356,22 @@ themeBtn.addEventListener('click', () => {
           { duration: 900, delay: 250 + i * 110, easing: 'ease-in-out', fill: 'backwards' }
         ).finished.then(() => star.remove(), () => star.remove());
       });
+    } else {
+      // The day feeling: rays burst out around the sun as it comes up.
+      for (let i = 0; i < 8; i++) {
+        const ray = document.createElement('span');
+        ray.className = 'theme-ray';
+        themeBtn.appendChild(ray);
+        const deg = i * 45;
+        ray.animate(
+          [
+            { opacity: 0, transform: `rotate(${deg}deg) translateY(-6px) scaleY(0.3)` },
+            { opacity: 1, transform: `rotate(${deg}deg) translateY(-12px) scaleY(1)`, offset: 0.35 },
+            { opacity: 0, transform: `rotate(${deg}deg) translateY(-18px) scaleY(0.6)` },
+          ],
+          { duration: 650, delay: 200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+        ).finished.then(() => ray.remove(), () => ray.remove());
+      }
     }
   }
 });
