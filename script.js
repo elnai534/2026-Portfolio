@@ -134,11 +134,19 @@ function closeCase() {
   const card = openCard;
   const from = targetRect();
   const to = card.getBoundingClientRect();
-  const panelVideo = caseEl.querySelector('.case__media video');
-  const cardVideo = card.querySelector('video');
-  if (panelVideo && cardVideo) { try { cardVideo.currentTime = panelVideo.currentTime; } catch (e) {} }
   Object.assign(panel.style, frame(from));
   const ms = reduceMotion.matches ? 0 : 450;
+  // The panel's video keeps playing while it shrinks, so park the card's video where the
+  // panel's will be when the animation ends. Then the card carries on without a rewind.
+  const panelVideo = caseEl.querySelector('.case__media video');
+  const cardVideo = card.querySelector('video');
+  if (panelVideo && cardVideo) {
+    try {
+      let t = panelVideo.currentTime + ms / 1000;
+      if (cardVideo.duration) t %= cardVideo.duration;
+      cardVideo.currentTime = t;
+    } catch (e) {}
+  }
   let finished = false;
   const done = () => {
     if (finished) return;
