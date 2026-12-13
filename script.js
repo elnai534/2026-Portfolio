@@ -28,7 +28,6 @@ caseEl.innerHTML = `
   </button>
   <article class="case__panel" role="dialog" aria-modal="true" aria-labelledby="case-title">
     <div class="case__media"></div>
-    <div class="case__more"></div>
     <div class="case__body">
       <div class="case__head">
         <h2 id="case-title"></h2>
@@ -37,6 +36,7 @@ caseEl.innerHTML = `
       </div>
       <div class="case__content"></div>
     </div>
+    <div class="case__more"></div>
   </article>`;
 document.body.appendChild(caseEl);
 const panel = caseEl.querySelector('.case__panel');
