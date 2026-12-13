@@ -130,6 +130,9 @@ function closeCase() {
   const card = openCard;
   const from = targetRect();
   const to = card.getBoundingClientRect();
+  const panelVideo = caseEl.querySelector('.case__media video');
+  const cardVideo = card.querySelector('video');
+  if (panelVideo && cardVideo) { try { cardVideo.currentTime = panelVideo.currentTime; } catch (e) {} }
   Object.assign(panel.style, frame(from));
   const ms = reduceMotion.matches ? 0 : 450;
   let finished = false;
