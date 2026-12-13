@@ -110,6 +110,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: var(--shadow);
 }
 a.card { display: block; }
+.card[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Hover badge */
 .badge {
@@ -267,8 +268,8 @@ a.card:focus-visible .badge { opacity: 1; }
   transition: opacity 0.25s, transform 0.25s;
   pointer-events: none;
 }
-a.card:hover .card__desc,
-a.card:focus-visible .card__desc { opacity: 1; transform: none; }
+.card:hover .card__desc,
+.card:focus-visible .card__desc { opacity: 1; transform: none; }
 /* No hover on touch screens: keep the description visible. */
 @media (hover: none) {
   .card__desc { opacity: 1; transform: none; }
