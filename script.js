@@ -343,6 +343,13 @@ themeBtn.addEventListener('click', () => {
     const opts = { duration: 650, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' };
     from.animate([{ transform: 'rotate(0deg)', opacity: 1 }, { transform: 'rotate(85deg)', opacity: 0 }], opts);
     to.animate([{ transform: 'rotate(-85deg)', opacity: 0 }, { transform: 'rotate(0deg)', opacity: 1 }], opts);
+    // Day: once the sun is in the middle, its rays swell outward and settle back.
+    if (next === 'light') {
+      sunIcon.querySelector('.sun-rays').animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.5)', offset: 0.4 }, { transform: 'scale(1)' }],
+        { duration: 650, delay: 520, easing: 'cubic-bezier(0.34, 1.4, 0.5, 1)' }
+      );
+    }
     // Night: a few stars twinkle in the button as the moon rises.
     if (next === 'dark') {
       [[24, 26], [72, 20], [80, 66], [28, 76]].forEach(([x, y], i) => {
