@@ -16,6 +16,104 @@ document.querySelectorAll('[data-follow]').forEach((el) => {
   el.addEventListener('mouseleave', () => tip.classList.remove('is-visible'));
 });
 
+// Case study: clicking a project box opens it in place (same tab); Esc or the close button returns.
+const caseEl = document.createElement('div');
+caseEl.className = 'case';
+caseEl.hidden = true;
+caseEl.innerHTML = `
+  <div class="case__backdrop"></div>
+  <article class="case__panel" role="dialog" aria-modal="true" aria-labelledby="case-title">
+    <button class="case__close" type="button" aria-label="Close case study">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="case__media"></div>
+    <div class="case__body">
+      <h2 id="case-title"></h2>
+      <p class="case__blurb"></p>
+      <p class="case__soon">Full case study coming soon.</p>
+    </div>
+  </article>`;
+document.body.appendChild(caseEl);
+const panel = caseEl.querySelector('.case__panel');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let openCard = null;
+let closing = false;
+
+function frame(r) {
+  return { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' };
+}
+function targetRect() {
+  const w = Math.min(1100, innerWidth - 32);
+  const h = innerHeight - 48;
+  return { top: 24, left: (innerWidth - w) / 2, width: w, height: h };
+}
+const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+function openCase(card) {
+  if (openCard) return;
+  openCard = card;
+  tip.classList.remove('is-visible');
+  const media = card.querySelector('video, img').cloneNode(true);
+  if (media.tagName === 'VIDEO') {
+    media.removeAttribute('preload');
+    media.autoplay = true;
+    media.muted = true;
+    media.loop = true;
+    media.playsInline = true;
+  }
+  caseEl.querySelector('.case__media').replaceChildren(media);
+  caseEl.querySelector('h2').textContent = card.getAttribute('aria-label');
+  caseEl.querySelector('.case__blurb').textContent = card.dataset.follow || '';
+  caseEl.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  if (media.tagName === 'VIDEO') { const p = media.play(); if (p) p.catch(() => {}); }
+
+  const from = card.getBoundingClientRect();
+  const to = targetRect();
+  Object.assign(panel.style, frame(to));
+  const ms = reduceMotion.matches ? 0 : 550;
+  panel.animate([{ ...frame(from), borderRadius: '32px' }, { ...frame(to), borderRadius: '28px' }], { duration: ms, easing: EASE });
+  caseEl.querySelector('.case__backdrop').animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' });
+  panel.querySelectorAll('.case__media, .case__body, .case__close').forEach((el) =>
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms * 0.6, delay: ms * 0.4, easing: 'ease-out', fill: 'backwards' }));
+  card.style.visibility = 'hidden';
+  caseEl.querySelector('.case__close').focus({ preventScroll: true });
+}
+
+function closeCase() {
+  if (!openCard || closing) return;
+  closing = true;
+  const card = openCard;
+  const from = panel.getBoundingClientRect();
+  const to = card.getBoundingClientRect();
+  const ms = reduceMotion.matches ? 0 : 450;
+  const done = () => {
+    caseEl.hidden = true;
+    card.style.visibility = '';
+    document.documentElement.style.overflow = '';
+    caseEl.querySelector('.case__media').replaceChildren();
+    openCard = null;
+    closing = false;
+    card.focus({ preventScroll: true });
+  };
+  caseEl.querySelector('.case__backdrop').animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease-in', fill: 'forwards' });
+  panel.querySelectorAll('.case__media, .case__body, .case__close').forEach((el) =>
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms * 0.4, fill: 'forwards' }));
+  panel.animate([{ ...frame(from), borderRadius: '28px' }, { ...frame(to), borderRadius: '32px' }], { duration: ms, easing: EASE, fill: 'forwards' })
+    .finished.then(done, done);
+}
+
+document.querySelectorAll('.card[tabindex]').forEach((card) => {
+  card.setAttribute('role', 'button');
+  card.addEventListener('click', () => openCase(card));
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCase(card); }
+  });
+});
+caseEl.querySelector('.case__close').addEventListener('click', closeCase);
+caseEl.querySelector('.case__backdrop').addEventListener('click', closeCase);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCase(); });
+
 // Play brand videos only while visible; pause them off-screen.
 // Safari rejects play() while the page is hidden (background tab, restored tab) and in
 // low-power mode, so a rejected video is retried when the page becomes visible, when the

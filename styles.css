@@ -345,6 +345,45 @@ a.card:focus-visible .badge { opacity: 1; }
 .footer a { text-decoration: underline; text-underline-offset: 3px; }
 .footer a:hover { color: var(--ink); }
 
+/* Case study panel */
+.case { position: fixed; inset: 0; z-index: 30; }
+.case[hidden] { display: none; }
+.case__backdrop { position: absolute; inset: 0; background: rgba(20, 18, 15, 0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.case__panel {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
+}
+.case__media { flex: 1 1 auto; min-height: 0; background: var(--chip); }
+.case__media video, .case__media img { width: 100%; height: 100%; object-fit: cover; }
+.case__body { flex: none; padding: 28px 32px 32px; }
+.case__body h2 { font-size: 26px; font-weight: 700; line-height: 32px; }
+.case__blurb { margin-top: 8px; max-width: 640px; font-size: 16px; line-height: 24px; color: var(--ink-strong); }
+.case__soon { margin-top: 14px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.case__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.card[role="button"] { cursor: pointer; }
+
 /* Back to top */
 .to-top {
   position: fixed;
