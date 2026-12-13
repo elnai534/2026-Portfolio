@@ -289,9 +289,13 @@ if (links.some((l) => l.dataset.filter === fromHash && fromHash !== 'all')) {
 
 // Light / dark toggle (header button). Light is the default.
 const themeBtn = document.querySelector('.header__button');
-function applyTheme(theme) {
+const themeIcon = themeBtn.querySelector('img');
+const setThemeIcon = (dark) => { themeIcon.src = dark ? 'assets/icons/moon.svg' : 'assets/icons/header-button.svg'; };
+function applyTheme(theme, swapDelay = 0) {
   document.documentElement.dataset.theme = theme;
   const dark = theme === 'dark';
+  // Swap the sun and moon halfway through the spin, when the icon is at its smallest.
+  if (swapDelay) setTimeout(() => setThemeIcon(dark), swapDelay); else setThemeIcon(dark);
   themeBtn.setAttribute('aria-pressed', String(dark));
   themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
 }
@@ -303,7 +307,7 @@ themeBtn.addEventListener('click', () => {
   document.documentElement.classList.add('theme-fade');
   clearTimeout(themeTimer);
   themeTimer = setTimeout(() => document.documentElement.classList.remove('theme-fade'), 600);
-  applyTheme(next);
+  applyTheme(next, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260);
   try { localStorage.setItem('theme', next); } catch (e) {}
   // The sun spins and pops as the theme changes.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
